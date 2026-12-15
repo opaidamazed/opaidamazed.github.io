@@ -702,7 +702,87 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
   .marquee::-webkit-scrollbar{display:none}
   .marquee-item img{opacity:.75}
 }
+
+/* FAQ */
+#faq{padding:7rem 0}
+#faq::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--c4),transparent)}
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:.9rem}
+.faq-item{background:var(--glass);border:1px solid var(--bdr);border-radius:var(--r);backdrop-filter:blur(10px);transition:border-color var(--tr),box-shadow var(--tr);overflow:hidden}
+.faq-item.open{border-color:rgba(157,78,221,.55);box-shadow:0 0 26px rgba(157,78,221,.16)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1.1rem;padding:1.3rem 1.5rem;background:none;border:0;color:var(--c7);font-family:var(--fb);font-size:1.02rem;font-weight:600;line-height:1.8;text-align:start;cursor:pointer;transition:color var(--tr)}
+.faq-q:hover{color:var(--c6)}
+.faq-q:focus-visible{outline:2px solid var(--c5);outline-offset:-4px}
+.faq-ic{position:relative;flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:1px solid var(--c4);background:rgba(157,78,221,.08);transition:transform .35s ease,background .35s ease,border-color .35s ease}
+.faq-ic::before,.faq-ic::after{content:'';position:absolute;top:50%;left:6px;right:6px;height:1.5px;background:var(--c6);transform:translateY(-50%);transition:opacity .3s ease}
+.faq-ic::after{transform:translateY(-50%) rotate(90deg)}
+.faq-item.open .faq-ic{background:rgba(157,78,221,.28);border-color:var(--c5);transform:rotate(180deg)}
+.faq-item.open .faq-ic::after{opacity:0}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 1.5rem 1.45rem;color:var(--c5);font-size:.95rem;line-height:2;font-weight:300}
+@media (max-width:640px){
+  #faq{padding:5rem 0}
+  .faq-q{padding:1.1rem 1.15rem;font-size:.96rem;gap:.8rem}
+  .faq-a p{padding:0 1.15rem 1.2rem;font-size:.9rem;line-height:1.95}
+}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "بتقدم إيه بالظبط؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "تصميم جرافيك (لوجو، هوية بصرية كاملة، تصاميم سوشيال ميديا، مواد تسويقية)، تصميم مواقع (لاندنج بيدج، ومواقع للمعلمين والأكاديميات)، ومونتاج فيديو."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "الأسعار بتبدأ من كام؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "لوجو من 200 جنيه، تصاميم تعليمية من 200 جنيه، هوية بصرية من 900 جنيه، وموقع من 2000 جنيه، والمونتاج حسب المدة والتعقيد. السعر النهائي بيتحدد على حسب حجم الشغل."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "التسليم بياخد قد إيه؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "لوجو 2-3 أيام، هوية بصرية 5-7 أيام، موقع ويب 5-14 يوم، ومونتاج 1-3 أيام."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "إزاي نبدأ؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ابعتلي رسالة على واتساب فيها نوع الشغل اللي محتاجه والتفاصيل، وأنا هرد عليك بالسعر والموعد."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "بتشتغل مع مدارس وأكاديميات ومعلمين؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "أيوه. جزء كبير من شغلي مع معلمين وأكاديميات ومدارس: تصاميم تعليمية، هويات بصرية، ومواقع."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "أقدر أشوف شغل قبل ما أقرر؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "كل الأعمال موجودة في قسم «أعمالي» على الموقع، وفيه شغل إضافي على Behance."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -857,6 +937,73 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
   <div class="container">
     <div class="sec-head"><h2 class="sec-title reveal" data-ar="بيقولوا إيه؟" data-en="What They Say">بيقولوا إيه؟</h2><p class="sec-sub reveal" data-ar="تقييمات حقيقية من عملاء حقيقيين" data-en="Real reviews from real clients">تقييمات حقيقية من عملاء حقيقيين</p></div>
     <div class="t-track reveal" id="ttrack"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title reveal" id="faqTitle" data-ar="أسئلة متكررة" data-en="Frequently Asked Questions">أسئلة متكررة</h2>
+      <p class="sec-sub reveal" data-ar="الأسئلة اللي بتتكرر قبل ما نبدأ" data-en="The questions that come up most before we start">الأسئلة اللي بتتكرر قبل ما نبدأ</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button class="faq-q" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+          <span data-ar="بتقدم إيه بالظبط؟" data-en="What exactly do you offer?">بتقدم إيه بالظبط؟</span>
+          <span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <div><p data-ar="تصميم جرافيك (لوجو، هوية بصرية كاملة، تصاميم سوشيال ميديا، مواد تسويقية)، تصميم مواقع (لاندنج بيدج، ومواقع للمعلمين والأكاديميات)، ومونتاج فيديو." data-en="Graphic design (logos, full visual identities, social media designs, marketing materials), web design (landing pages and websites for teachers and academies), and video editing.">تصميم جرافيك (لوجو، هوية بصرية كاملة، تصاميم سوشيال ميديا، مواد تسويقية)، تصميم مواقع (لاندنج بيدج، ومواقع للمعلمين والأكاديميات)، ومونتاج فيديو.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+          <span data-ar="الأسعار بتبدأ من كام؟" data-en="What are your starting prices?">الأسعار بتبدأ من كام؟</span>
+          <span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <div><p data-ar="لوجو من 200 جنيه، تصاميم تعليمية من 200 جنيه، هوية بصرية من 900 جنيه، وموقع من 2000 جنيه، والمونتاج حسب المدة والتعقيد. السعر النهائي بيتحدد على حسب حجم الشغل." data-en="Logos from 200 EGP, educational designs from 200 EGP, visual identities from 900 EGP, and websites from 2,000 EGP. Video editing depends on length and complexity. The final price depends on the scope of the work.">لوجو من 200 جنيه، تصاميم تعليمية من 200 جنيه، هوية بصرية من 900 جنيه، وموقع من 2000 جنيه، والمونتاج حسب المدة والتعقيد. السعر النهائي بيتحدد على حسب حجم الشغل.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+          <span data-ar="التسليم بياخد قد إيه؟" data-en="How long does delivery take?">التسليم بياخد قد إيه؟</span>
+          <span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <div><p data-ar="لوجو 2-3 أيام، هوية بصرية 5-7 أيام، موقع ويب 5-14 يوم، ومونتاج 1-3 أيام." data-en="A logo takes 2-3 days, a visual identity 5-7 days, a website 5-14 days, and video editing 1-3 days.">لوجو 2-3 أيام، هوية بصرية 5-7 أيام، موقع ويب 5-14 يوم، ومونتاج 1-3 أيام.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+          <span data-ar="إزاي نبدأ؟" data-en="How do we start?">إزاي نبدأ؟</span>
+          <span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <div><p data-ar="ابعتلي رسالة على واتساب فيها نوع الشغل اللي محتاجه والتفاصيل، وأنا هرد عليك بالسعر والموعد." data-en="Send me a WhatsApp message with the kind of work you need and the details, and I will reply with the price and the timing.">ابعتلي رسالة على واتساب فيها نوع الشغل اللي محتاجه والتفاصيل، وأنا هرد عليك بالسعر والموعد.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+          <span data-ar="بتشتغل مع مدارس وأكاديميات ومعلمين؟" data-en="Do you work with schools, academies and teachers?">بتشتغل مع مدارس وأكاديميات ومعلمين؟</span>
+          <span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <div><p data-ar="أيوه. جزء كبير من شغلي مع معلمين وأكاديميات ومدارس: تصاميم تعليمية، هويات بصرية، ومواقع." data-en="Yes. A large part of my work is with teachers, academies and schools: educational designs, visual identities and websites.">أيوه. جزء كبير من شغلي مع معلمين وأكاديميات ومدارس: تصاميم تعليمية، هويات بصرية، ومواقع.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+          <span data-ar="أقدر أشوف شغل قبل ما أقرر؟" data-en="Can I see your work before deciding?">أقدر أشوف شغل قبل ما أقرر؟</span>
+          <span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+          <div><p data-ar="كل الأعمال موجودة في قسم «أعمالي» على الموقع، وفيه شغل إضافي على Behance." data-en="All the work is in the Portfolio section of this site, and there is more on Behance.">كل الأعمال موجودة في قسم «أعمالي» على الموقع، وفيه شغل إضافي على Behance.</p></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1978,6 +2125,30 @@ function highlightOpaida(){
   });
 }
 document.addEventListener('DOMContentLoaded',highlightOpaida);
+</script>
+<script>
+/* ===== FAQ accordion ===== */
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.faq-item'));
+  function closeAll(except){
+    items.forEach(function(it){
+      if(it===except)return;
+      it.classList.remove('open');
+      var b=it.querySelector('.faq-q');
+      if(b)b.setAttribute('aria-expanded','false');
+    });
+  }
+  items.forEach(function(it){
+    var btn=it.querySelector('.faq-q');
+    if(!btn)return;
+    btn.addEventListener('click',function(){
+      var isOpen=it.classList.contains('open');
+      closeAll(it);
+      it.classList.toggle('open',!isOpen);
+      btn.setAttribute('aria-expanded',String(!isOpen));
+    });
+  });
+})();
 </script>
   <script src="extra-sites.js"></script>
 </body>
