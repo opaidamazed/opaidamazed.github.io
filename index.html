@@ -727,6 +727,20 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
   .faq-q{padding:1.1rem 1.15rem;font-size:.96rem;gap:.8rem}
   .faq-a p{padding:0 1.15rem 1.2rem;font-size:.9rem;line-height:1.95}
 }
+
+/* ===== ADMIN PANEL v2 ===== */
+.adm-login-box{position:relative;padding:2.6rem 2rem 1.9rem;border-radius:26px;border:1px solid rgba(157,78,221,.28);background:linear-gradient(180deg,rgba(60,9,108,.55),rgba(36,0,70,.78));box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.adm-login-mark{width:64px;height:64px;margin:0 auto 1rem;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:linear-gradient(135deg,var(--c3),var(--c5));box-shadow:0 10px 30px rgba(157,78,221,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.adm-pass-wrap{position:relative;display:flex;align-items:center}
+.adm-pass-inp{padding-inline-end:3rem;letter-spacing:.12em}
+.adm-pass-eye{position:absolute;inset-inline-end:.5rem;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--c6);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:background var(--tr)}
+.adm-pass-eye:hover{background:rgba(157,78,221,.35)}
+.adm-login-back{margin-top:1rem;background:none;border:0;color:var(--c5);font-family:var(--fb);font-size:.8rem;cursor:pointer;width:100%;transition:color var(--tr)}
+.adm-login-back:hover{color:var(--c6)}
+.adm-login-note{margin-top:1.1rem;font-size:.7rem;line-height:1.7;color:rgba(199,125,255,.55)}
+.adm-login-box.shake{animation:admShake .38s ease}
+@keyframes admShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-width:520px){.adm-login-box{padding:2rem 1.2rem 1.5rem;border-radius:20px}.adm-login-title{font-size:1.8rem}.adm-login-mark{width:56px;height:56px;font-size:1.5rem}}
 </style>
 <script type="application/ld+json">
 {
@@ -1235,11 +1249,17 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
   <!-- Login Screen -->
   <div class="adm-login" id="admLogin">
     <div class="adm-login-box">
-      <div class="adm-login-title">ADMIN</div>
-      <p class="adm-login-sub">أدخل كلمة المرور للوصول إلى لوحة التحكم</p>
-      <input type="password" class="adm-pass-inp" id="admPassInp" placeholder="••••••••" onkeydown="if(event.key==='Enter')admLogin()">
+      <div class="adm-login-mark">🔐</div>
+      <div class="adm-login-title">OPAIDA</div>
+      <p class="adm-login-sub">لوحة التحكم — ادخل كلمة المرور</p>
+      <div class="adm-pass-wrap">
+        <input type="password" class="adm-pass-inp" id="admPassInp" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')admLogin()">
+        <button type="button" class="adm-pass-eye" id="admPassEye" aria-label="إظهار كلمة المرور" onclick="admTogglePass()">👁</button>
+      </div>
       <p class="adm-login-err" id="admLoginErr"></p>
       <button class="adm-login-btn" onclick="admLogin()">دخول 🔐</button>
+      <button type="button" class="adm-login-back" onclick="closeAdmin()">رجوع للموقع ←</button>
+      <p class="adm-login-note">دخول مسؤول واحد بس. الجلسة بتفضل مفتوحة على الجهاز ده، وبتتقفل لوحدها بعد ٣٠ دقيقة من غير استخدام.</p>
     </div>
   </div>
   <!-- Dashboard -->
@@ -1873,6 +1893,8 @@ function admLogin(){
   }).catch(()=>{
     err.textContent='كلمة المرور غلط!';
     document.getElementById('admPassInp').value='';
+    const box=document.querySelector('.adm-login-box');
+    if(box){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')}
   }).finally(()=>{if(btn){btn.disabled=false;btn.textContent='دخول 🔐'}});
 }
 function admLogout(){
@@ -1883,7 +1905,43 @@ function admLogout(){
   });
 }
 // Stay logged in across visits on this browser: if a valid admin session exists, unlock silently (panel stays hidden until the secret combo is used)
-fbAuth.onAuthStateChanged(user=>{admUnlocked=!!user});
+fbAuth.onAuthStateChanged(user=>{admUnlocked=!!user;if(user)admResetIdle()});
+
+// ===== ADMIN v2: password reveal, idle lock, /admin route =====
+function admTogglePass(){
+  const i=document.getElementById('admPassInp'),b=document.getElementById('admPassEye');
+  if(!i)return;
+  const show=i.type==='password';
+  i.type=show?'text':'password';
+  if(b)b.textContent=show?'🙈':'👁';
+}
+let admIdleTimer=null;
+const ADM_IDLE_MS=30*60*1000;
+function admResetIdle(){
+  if(!fbAuth.currentUser)return;
+  clearTimeout(admIdleTimer);
+  admIdleTimer=setTimeout(()=>{
+    fbAuth.signOut().then(()=>{
+      admUnlocked=false;closeAdmin();
+      showToast('قفلت اللوحة بعد ٣٠ دقيقة من غير استخدام 🔒');
+    });
+  },ADM_IDLE_MS);
+}
+['click','keydown','mousemove','touchstart'].forEach(ev=>document.addEventListener(ev,admResetIdle,{passive:true}));
+document.addEventListener('keydown',e=>{
+  const p=document.getElementById('adminPanel');
+  if(e.key==='Escape'&&p&&p.classList.contains('open'))closeAdmin();
+});
+// /admin is served by 404.html, which forwards to /?admin=1
+(function(){
+  const q=location.search||'',h=location.hash||'';
+  if(q.indexOf('admin=1')>-1||h==='#admin'){
+    setTimeout(()=>{
+      revealAdminLogin();
+      if(history.replaceState)history.replaceState(null,'',location.pathname);
+    },60);
+  }
+})();
 function admTab(el){
   document.querySelectorAll('.adm-tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.adm-sec').forEach(s=>s.classList.remove('active'));
