@@ -677,8 +677,8 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 /* CLIENT STRIP */
 #clients{padding:2.8rem 0 1.6rem}
 .clients-label{text-align:center;font-size:.75rem;letter-spacing:.24em;color:rgba(199,125,255,.55);margin-bottom:1.4rem}
-.marquee{position:relative;overflow:hidden;padding:.35rem 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
-.marquee-track{display:flex;align-items:center;width:max-content;margin:0;padding:0;list-style:none;direction:ltr}
+.marquee{position:relative;overflow:hidden;direction:ltr;padding:.35rem 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.marquee-track{display:flex;align-items:center;width:max-content;margin:0;padding:0;list-style:none}
 .marquee-track.is-ready{animation:marquee 40s linear infinite;will-change:transform}
 .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
 @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
@@ -1262,11 +1262,32 @@ const TESTIS=[
 
 // ===== CLIENT MARQUEE =====
 (function(){
+  const wrap=document.querySelector('.marquee');
   const track=document.querySelector('.marquee-track');
-  if(!track)return;
-  const orig=[...track.children];
-  orig.forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');const im=c.querySelector('img');if(im)im.alt='';track.appendChild(c)});
-  track.classList.add('is-ready');
+  if(!wrap||!track)return;
+  const originals=[...track.children];
+  const SPEED=30; // pixels per second
+  function build(){
+    [...track.children].forEach((el,i)=>{if(i>=originals.length)el.remove()});
+    track.classList.remove('is-ready');
+    const setW=track.scrollWidth||1;
+    const copies=Math.max(1,Math.ceil(wrap.clientWidth/setW));
+    for(let i=1;i<2*copies;i++){
+      originals.forEach(li=>{
+        const c=li.cloneNode(true);
+        c.setAttribute('aria-hidden','true');
+        const im=c.querySelector('img');
+        if(im)im.alt='';
+        track.appendChild(c);
+      });
+    }
+    const half=track.scrollWidth/2;
+    track.style.animationDuration=Math.max(16,Math.round(half/SPEED))+'s';
+    track.classList.add('is-ready');
+  }
+  build();
+  let t;
+  window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,250)});
 })();
 
 // ===== STAT COUNTERS =====
@@ -1959,4 +1980,4 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
 </script>
   <script src="extra-sites.js"></script>
 </body>
-                                                   </html>
+         </html>
