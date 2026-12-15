@@ -207,6 +207,20 @@ nav.sc{background:rgba(16,0,43,.88);backdrop-filter:blur(18px);border-bottom:1px
 .pitem{display:inline-block;width:100%;margin:0 0 1.2rem;break-inside:avoid;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative;background:var(--c1);border:1px solid var(--bdr);transition:all var(--tr)}
 .pitem img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
 .pitem.is-logo img{object-fit:contain;padding:1.2rem;background:radial-gradient(circle at 50% 45%,rgba(157,78,221,.16),rgba(16,0,43,.92))}
+
+/* BEFORE / AFTER LOGO CARDS */
+.pitem.is-ba{cursor:ew-resize;touch-action:pan-y}
+.pitem.is-ba .ba{position:absolute;inset:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pitem.is-ba .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:0;background:none}
+.pitem.is-ba .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0);will-change:clip-path}
+.pitem.is-ba .ba-h{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:linear-gradient(180deg,rgba(224,170,255,.18),rgba(224,170,255,.95),rgba(224,170,255,.18));box-shadow:0 0 12px rgba(157,78,221,.7);pointer-events:none}
+.pitem.is-ba .ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;background:rgba(36,0,70,.88);border:1px solid rgba(224,170,255,.8);box-shadow:0 6px 20px rgba(0,0,0,.5),var(--glow);pointer-events:auto;cursor:ew-resize}
+.pitem.is-ba .ba-knob:focus-visible{outline:2px solid var(--c6);outline-offset:3px}
+.pitem.is-ba:hover .ba-knob{background:var(--c3)}
+.pitem.is-ba .ba-tag{position:absolute;bottom:.65rem;z-index:2;font-size:.64rem;padding:.24rem .6rem;border-radius:100px;background:rgba(16,0,43,.74);border:1px solid rgba(224,170,255,.28);color:rgba(240,214,255,.92);pointer-events:none}
+.pitem.is-ba .ba-tag-b{left:.65rem}
+.pitem.is-ba .ba-tag-a{right:.65rem}
+.pitem:hover.is-ba img{transform:none}
 .pitem:hover{transform:translateY(-4px);border-color:var(--c4)}
 .pitem:hover img,.pitem:hover .pph{transform:scale(1.06)}
 .poverlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(16,0,43,.88) 0%,transparent 55%);opacity:0;transition:opacity var(--tr);display:flex;align-items:flex-end;padding:1rem}
@@ -1168,6 +1182,8 @@ const SITES=[
 ];
 
 const PORTFOLIO=[
+  {type:'image',cat:'logos',src:'assets/designs/logos/safe-book-final.jpg',before:'assets/designs/logos/safe-book-sketch.jpg',aspect:'1/1',label:'شعار خزنة وكتاب — من الاسكتش للتنفيذ',labelEn:'Vault & Book — sketch to final'},
+  {type:'image',cat:'logos',src:'assets/designs/logos/eagle-shield-final.jpg',before:'assets/designs/logos/eagle-shield-sketch.jpg',aspect:'1/1',label:'شعار النسر والدرع — من الاسكتش للتنفيذ',labelEn:'Eagle & Shield — sketch to final'},
   {type:'image',cat:'edu',src:'assets/designs/edu/01.jpg',aspect:'1/1',label:'بوستر جدول مواعيد الحصص — رياضيات'},
   {type:'image',cat:'edu',src:'assets/designs/edu/02.jpg',aspect:'1200/1697',label:'بوستر كورسات مكثفة — رياضيات ولغة عربية'},
   {type:'image',cat:'edu',src:'assets/designs/edu/03.jpg',aspect:'5/4',label:'بوستر المحاضرة التمهيدية — الساعة الرقمية'},
@@ -1280,15 +1296,63 @@ const PH_ICONS={edu:'🎓',social:'📱',logos:'✏️',video:'🎬'};
 let curFilter='all';
 function catOf(i){return CAT_ALIAS[i.cat]||i.cat}
 function catLabel(c){return curLang==='en'?(CAT_LABELS_EN[c]||c):(CAT_LABELS[c]||c)}
+function initBA(card){
+  const ba=card.querySelector('.ba'),knob=card.querySelector('.ba-knob');
+  let drag=false;
+  function apply(v){
+    v=Math.max(0,Math.min(100,v));
+    ba.style.setProperty('--p',v+'%');
+    knob.setAttribute('aria-valuenow',Math.round(v));
+    knob.setAttribute('aria-valuetext',Math.round(v)+'%');
+  }
+  function fromX(x){const r=ba.getBoundingClientRect();if(r.width)apply((x-r.left)/r.width*100)}
+  ba.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    drag=true;
+    try{ba.setPointerCapture(e.pointerId)}catch(_){}
+    fromX(e.clientX);
+  });
+  ba.addEventListener('pointermove',e=>{if(drag)fromX(e.clientX)});
+  const stop=e=>{drag=false;try{ba.releasePointerCapture(e.pointerId)}catch(_){}};
+  ba.addEventListener('pointerup',stop);
+  ba.addEventListener('pointercancel',stop);
+  ba.addEventListener('pointerleave',e=>{if(drag&&e.pointerType==='mouse'){try{if(!ba.hasPointerCapture(e.pointerId))drag=false}catch(_){drag=false}}});
+  knob.addEventListener('keydown',e=>{
+    const p=parseFloat(ba.style.getPropertyValue('--p'))||50;
+    const step=e.shiftKey?10:4;
+    let n=null;
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown')n=p-step;
+    else if(e.key==='ArrowRight'||e.key==='ArrowUp')n=p+step;
+    else if(e.key==='Home')n=0;
+    else if(e.key==='End')n=100;
+    else if(e.key==='Enter'||e.key===' ')n=p>50?0:100;
+    if(n===null)return;
+    e.preventDefault();e.stopPropagation();apply(n);
+  });
+  apply(50);
+}
 function buildPort(){
   const g=document.getElementById('pgrid');g.innerHTML='';g.dataset.cat=curFilter;
   const items=curFilter==='all'?PORTFOLIO:PORTFOLIO.filter(i=>catOf(i)===curFilter);
   g.style.columnCount='';if(items.length===0){g.style.columnCount='1';g.innerHTML=`<p style="text-align:center;color:var(--c5);font-size:.92rem;padding:2.6rem 0">${curLang==='en'?'No work in this section yet':'لسه مفيش أعمال في القسم ده'}</p>`;return;}
-  const lbItems=items.filter(i=>i.src||i.ytId);
+  const lbItems=items.filter(i=>(i.src||i.ytId)&&!i.before);
   items.forEach((item,idx)=>{
     const c=catOf(item);
     const d=document.createElement('div');d.className='pitem'+(c==='logos'?' is-logo':'');
     d.style.aspectRatio=item.aspect||CAT_ASPECT[c]||'4/5';
+    if(item.before){
+      const T=curLang==='en'?{b:'Sketch',a:'Final',hint:'Drag to compare the sketch with the final mark'}:{b:'قبل',a:'بعد',hint:'اسحب للمقارنة بين الاسكتش والتنفيذ'};
+      const altA=(curLang==='en'?item.labelEn:item.label)||item.label||catLabel(c);
+      d.classList.add('is-ba');
+      d.innerHTML=`<div class="ba" style="--p:50%">
+        <img src="${item.src}" alt="${altA}" loading="lazy" decoding="async">
+        <div class="ba-before"><img src="${item.before}" alt="${altA} — ${T.b}" loading="lazy" decoding="async"></div>
+        <div class="ba-h"><div class="ba-knob" role="slider" tabindex="0" aria-label="${T.hint}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%">⇔</div></div>
+        <span class="ba-tag ba-tag-b">${T.b}</span><span class="ba-tag ba-tag-a">${T.a}</span>
+      </div><span class="pcat">${catLabel(c)}</span>`;
+      initBA(d);
+      g.appendChild(d);return;
+    }
     if(item.src){
       d.innerHTML=`<img src="${item.src}" alt="${item.label||catLabel(c)}" loading="lazy" decoding="async"><div class="poverlay"></div><span class="pcat">${catLabel(c)}</span>`;
       d.onclick=()=>openLb(lbItems,lbItems.indexOf(item));
