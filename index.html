@@ -1426,18 +1426,19 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
 <script>
 // ===== FIREBASE =====
 const firebaseConfig={
-  apiKey:"AIzaSyAwVz2aeS4Hf3WkuVNAlC2PH1bMAUMZcPo",
-  authDomain:"opaida-mazed.firebaseapp.com",
-  databaseURL:"https://opaida-mazed-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId:"opaida-mazed",
-  storageBucket:"opaida-mazed.firebasestorage.app",
-  messagingSenderId:"569847754646",
-  appId:"1:569847754646:web:d27c63795d565b330eb7b7"
+  apiKey:"AIzaSyDEG91lo2XoWF_Fo-nWc16_qGM6vD3_6fE",
+  authDomain:"opaida-mazed-website.firebaseapp.com",
+  databaseURL:"https://opaida-mazed-website-default-rtdb.firebaseio.com",
+  projectId:"opaida-mazed-website",
+  storageBucket:"opaida-mazed-website.firebasestorage.app",
+  messagingSenderId:"903970858312",
+  appId:"1:903970858312:web:a33d93e25dc712c21abf7d",
+  measurementId:"G-RWRQ1PWQXB"
 };
 firebase.initializeApp(firebaseConfig);
 const fbAuth=firebase.auth();
 const fbDb=firebase.database();
-const ADM_EMAIL='admin@opaida-mazed.local'; // pseudo-email mapped to the real admin password in Firebase Auth
+const ADM_EMAIL='opaidamazed@gmail.com'; // admin account in the new Firebase project
 
 // ===== DATA =====
 const SITES=[
