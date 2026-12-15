@@ -741,6 +741,48 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
 .adm-login-box.shake{animation:admShake .38s ease}
 @keyframes admShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media(max-width:520px){.adm-login-box{padding:2rem 1.2rem 1.5rem;border-radius:20px}.adm-login-title{font-size:1.8rem}.adm-login-mark{width:56px;height:56px;font-size:1.5rem}}
+
+/* ===== ADMIN PANEL v2 — dashboard ===== */
+.adm-hdr{gap:1rem;padding:1rem 1.6rem;flex-wrap:wrap}
+.adm-brand{display:flex;align-items:center;gap:.8rem;min-width:0}
+.adm-hdr-right{margin-inline-start:auto;display:flex;align-items:center;gap:.55rem}
+.adm-status{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;color:var(--c5);background:rgba(157,78,221,.12);border:1px solid rgba(157,78,221,.25);padding:.3rem .75rem;border-radius:100px}
+.adm-status i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.8);display:block}
+.adm-status.off i{background:#f43f5e;box-shadow:0 0 8px rgba(244,63,94,.8)}
+.adm-ico-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--bdr);background:rgba(255,255,255,.05);color:var(--c6);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
+.adm-ico-btn:hover{background:var(--c3);color:#fff;border-color:var(--c4);transform:translateY(-1px)}
+.adm-ov{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;padding:1.2rem 1.6rem .2rem}
+.adm-ov-card{background:linear-gradient(180deg,rgba(60,9,108,.5),rgba(36,0,70,.62));border:1px solid rgba(157,78,221,.22);border-radius:16px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem}
+.adm-ov-k{font-size:.7rem;letter-spacing:.04em;color:rgba(199,125,255,.7)}
+.adm-ov-v{font-family:var(--fh);font-size:1.5rem;color:var(--c7);text-shadow:var(--glow);line-height:1.2}
+.adm-tabs{gap:.5rem;padding:1.1rem 1.6rem .2rem;border-bottom:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.adm-tabs::-webkit-scrollbar{display:none}
+.adm-tab{background:rgba(60,9,108,.35);border:1px solid var(--bdr);border-radius:100px;padding:.55rem 1.1rem;color:var(--c5);font-size:.82rem;font-family:var(--fb);cursor:pointer;white-space:nowrap;transition:all var(--tr)}
+.adm-tab:hover{color:var(--c6);border-color:var(--c4)}
+.adm-tab.active{background:linear-gradient(135deg,var(--c3),var(--c5));border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(90,24,154,.4)}
+.adm-body{padding:1.4rem 1.6rem 2.6rem;flex:1}
+.adm-sec{background:linear-gradient(180deg,rgba(60,9,108,.32),rgba(36,0,70,.5));border:1px solid rgba(157,78,221,.18);border-radius:20px;padding:1.5rem 1.3rem;display:none}
+.adm-sec.active{display:block}
+.adm-sec-title{font-family:var(--fh);font-size:1.15rem;color:var(--c7);margin-bottom:1rem}
+.adm-save-btn,.adm-add-btn{font-family:var(--fb);font-weight:600;border-radius:100px;border:1px solid var(--c4);transition:all var(--tr)}
+.adm-save-btn{background:linear-gradient(135deg,var(--c3),var(--c5));border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(90,24,154,.35)}
+.adm-save-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(157,78,221,.45)}
+.adm-add-btn{background:rgba(90,24,154,.25);color:var(--c6)}
+.adm-add-btn:hover{background:var(--c3);color:#fff}
+.adm-inp,.adm-sel,.adm-textarea{background:rgba(60,9,108,.35);border:1px solid var(--bdr);border-radius:12px;color:var(--c7);font-family:var(--fb)}
+.adm-inp:focus,.adm-sel:focus,.adm-textarea:focus{outline:none;border-color:var(--c5);box-shadow:0 0 0 3px rgba(157,78,221,.15)}
+@media(max-width:760px){
+  .adm-hdr{padding:.9rem 1rem}
+  .adm-logo{font-size:1.2rem}
+  .adm-badge-lbl{font-size:.58rem}
+  .adm-status span{display:none}
+  .adm-ov{grid-template-columns:1fr 1fr;padding:1rem 1rem 0;gap:.7rem}
+  .adm-ov-card:last-child{grid-column:1 / -1}
+  .adm-ov-v{font-size:1.25rem}
+  .adm-tabs{padding:1rem 1rem 0}
+  .adm-body{padding:1.1rem 1rem 2.4rem}
+  .adm-sec{padding:1.1rem .9rem;border-radius:16px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1265,10 +1307,20 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
   <!-- Dashboard -->
   <div class="adm-inner" id="admDash" style="display:none">
     <div class="adm-hdr">
-      <div class="adm-logo">OPAIDA</div>
-      <span class="adm-badge-lbl">لوحة التحكم</span>
-      <button class="adm-close" onclick="admLogout()" title="تسجيل الخروج" style="margin-left:.5rem">🚪</button>
-      <button class="adm-close" onclick="closeAdmin()">✕</button>
+      <div class="adm-brand">
+        <div class="adm-logo">OPAIDA</div>
+        <span class="adm-badge-lbl">لوحة التحكم</span>
+      </div>
+      <div class="adm-hdr-right">
+        <span class="adm-status" id="admStatus" title="حالة الاتصال بقاعدة البيانات"><i></i><span id="admStatusTxt">متصل</span></span>
+        <button class="adm-ico-btn" onclick="admLogout()" title="تسجيل الخروج" aria-label="تسجيل الخروج">🚪</button>
+        <button class="adm-ico-btn" onclick="closeAdmin()" title="إغلاق اللوحة" aria-label="إغلاق اللوحة">✕</button>
+      </div>
+    </div>
+    <div class="adm-ov">
+      <div class="adm-ov-card"><span class="adm-ov-k">الأعمال في الجاليري</span><strong class="adm-ov-v" id="ovPort">—</strong></div>
+      <div class="adm-ov-card"><span class="adm-ov-k">آراء العملاء</span><strong class="adm-ov-v" id="ovTesti">—</strong></div>
+      <div class="adm-ov-card"><span class="adm-ov-k">قاعدة البيانات</span><strong class="adm-ov-v" id="ovConn">—</strong></div>
     </div>
     <div class="adm-tabs">
       <button class="adm-tab active" data-sec="sec-testi" onclick="admTab(this)">💬 آراء العملاء</button>
@@ -1948,7 +2000,21 @@ function admTab(el){
   el.classList.add('active');
   document.getElementById(el.dataset.sec).classList.add('active');
 }
-function admLoadAll(){admLoadTesti();admLoadPort();admLoadChat()}
+function admLoadAll(){admLoadTesti();admLoadPort();admLoadChat();admOverview()}
+function admOverview(){
+  const p=document.getElementById('ovPort'),t=document.getElementById('ovTesti'),c=document.getElementById('ovConn');
+  if(p)p.textContent=(typeof PORTFOLIO!=='undefined'?PORTFOLIO.length:'—');
+  if(t)t.textContent=(typeof admTestiData!=='undefined'?admTestiData.length:'—');
+  if(c)c.textContent='متصل';
+  const st=document.getElementById('admStatus');
+  fbDb.ref('.info/connected').on('value',s=>{
+    const on=!!s.val();
+    if(c)c.textContent=on?'متصل':'مقطوع';
+    if(st)st.classList.toggle('off',!on);
+    const txt=document.getElementById('admStatusTxt');
+    if(txt)txt.textContent=on?'متصل':'مقطوع';
+  });
+}
 
 // ===== Testimonials Admin =====
 function admLoadTesti(){
