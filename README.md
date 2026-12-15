@@ -140,4 +140,4 @@ If the page made you stop scrolling, open the repo and tap Star in the top right
 - Behance: <https://www.behance.net/DESIGNEROPAIDA1>
 - YouTube: <https://www.youtube.com/channel/UCdNLbfKAnmj7rJEFD4nutcw>
 
-<p dir="rtl">عايز تستخدم تصميم من الشغل ده؟ كلّمنا الأول. Want to reuse a design or the identity? Ask first.</p>
+<p dir="rtl">عايز تستخدم تصميم من الشغل ده؟ كلّمنا الأول. <span dir="ltr">Want to reuse a design or the identity? Ask first.</span></p>
