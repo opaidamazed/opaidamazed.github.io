@@ -593,6 +593,34 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 .st-ring circle{fill:none;stroke:var(--c6);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .12s linear;opacity:.85}
 .scroll-top:hover .st-ring circle{stroke:#fff;opacity:1}
 
+/* ===== PROCESS STEPS ===== */
+#process{padding:7rem 0}
+#process::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--c4),transparent)}
+.proc-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.proc-line{position:absolute;top:26px;inset-inline-start:12.5%;inset-inline-end:12.5%;height:2px;border-radius:2px;background:rgba(157,78,221,.16);overflow:hidden}
+.proc-line i{display:block;height:100%;width:0;background:linear-gradient(to left,var(--c3),var(--c5));box-shadow:0 0 12px rgba(157,78,221,.55);transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+.proc-grid.in .proc-line i{width:100%}
+.proc-step{position:relative;text-align:center;padding:0 .4rem}
+.proc-num{position:relative;z-index:1;width:54px;height:54px;margin:0 auto 1.3rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:.98rem;letter-spacing:.06em;color:var(--c6);background:#1B0035;border:1px solid var(--c4);box-shadow:0 0 0 7px var(--c0),var(--glow)}
+.proc-ic{font-size:1.4rem;display:block;margin-bottom:.55rem;line-height:1}
+.proc-title{font-family:var(--fh);font-size:1.02rem;color:var(--c7);margin-bottom:.5rem}
+.proc-desc{font-size:.83rem;line-height:1.9;color:rgba(199,125,255,.72);font-weight:300}
+.proc-cta{display:flex;justify-content:center;margin-top:3rem}
+.proc-cta .btn-prim,.ord-cta{display:inline-flex;align-items:center;justify-content:center}
+.contact-cta{display:flex;justify-content:center;margin-bottom:1.3rem}
+.contact-cta .btn-prim{display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+@media(max-width:900px){
+  .proc-grid{grid-template-columns:1fr;gap:0}
+  .proc-step{display:grid;grid-template-columns:54px 1fr;gap:1.1rem;text-align:start;padding:0 0 2.2rem;align-items:start}
+  .proc-step:last-child{padding-bottom:0}
+  .proc-num{margin:0}
+  .proc-body{padding-top:.35rem}
+  .proc-line{top:26px;bottom:26px;inset-inline-start:auto;inset-inline-end:26px;width:2px;height:auto}
+  .proc-line i{width:100%;height:0;transition:height 1.5s cubic-bezier(.4,0,.2,1)}
+  .proc-grid.in .proc-line i{height:100%}
+}
+@media(prefers-reduced-motion:reduce){.proc-line i{transition:none}}
+
 
 /* ===== ADMIN DASHBOARD ===== */
 #adminPanel{position:fixed;inset:0;z-index:9999;background:rgba(16,0,43,.98);backdrop-filter:blur(24px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease;overflow-y:auto}
@@ -997,6 +1025,54 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
   <div class="container">
     <div class="sec-head"><h2 class="sec-title reveal" data-ar="بيقولوا إيه؟" data-en="What They Say">بيقولوا إيه؟</h2><p class="sec-sub reveal" data-ar="تقييمات حقيقية من عملاء حقيقيين" data-en="Real reviews from real clients">تقييمات حقيقية من عملاء حقيقيين</p></div>
     <div class="t-track reveal" id="ttrack"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" aria-labelledby="procTitle">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title reveal" id="procTitle" data-ar="خطوات الشغل" data-en="How It Works">خطوات الشغل</h2>
+      <p class="sec-sub reveal" data-ar="من أول رسالة لحد الملفات في إيدك" data-en="From the first message to the files in your hand">من أول رسالة لحد الملفات في إيدك</p>
+    </div>
+    <div class="proc-grid" id="procGrid">
+      <div class="proc-line" aria-hidden="true"><i></i></div>
+      <div class="proc-step reveal">
+        <div class="proc-num">01</div>
+        <div class="proc-body">
+          <span class="proc-ic" aria-hidden="true">📝</span>
+          <h3 class="proc-title" data-ar="تبعت البريف" data-en="Send the brief">تبعت البريف</h3>
+          <p class="proc-desc" data-ar="تملا فورم «اطلب تصميم» وتقولي نوع الشغل والفكرة والموعد اللي محتاجه." data-en="Fill the request form with the type of work, your idea and when you need it.">تملا فورم «اطلب تصميم» وتقولي نوع الشغل والفكرة والموعد اللي محتاجه.</p>
+        </div>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">02</div>
+        <div class="proc-body">
+          <span class="proc-ic" aria-hidden="true">💬</span>
+          <h3 class="proc-title" data-ar="أرد عليك" data-en="I reply">أرد عليك</h3>
+          <p class="proc-desc" data-ar="براجع الفكرة وببعتلك السعر والموعد بشكل واضح قبل ما نبدأ أي حاجة." data-en="I review the idea and send you the price and the timeline clearly before anything starts.">براجع الفكرة وببعتلك السعر والموعد بشكل واضح قبل ما نبدأ أي حاجة.</p>
+        </div>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">03</div>
+        <div class="proc-body">
+          <span class="proc-ic" aria-hidden="true">🎨</span>
+          <h3 class="proc-title" data-ar="نبدأ الشغل" data-en="The work starts">نبدأ الشغل</h3>
+          <p class="proc-desc" data-ar="بتوصلك أول نسخة معاينة، ونعدّل مع بعض لحد ما الشكل يوصل لللي في دماغك." data-en="You get the first preview, and we refine it together until it matches what you had in mind.">بتوصلك أول نسخة معاينة، ونعدّل مع بعض لحد ما الشكل يوصل لللي في دماغك.</p>
+        </div>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">04</div>
+        <div class="proc-body">
+          <span class="proc-ic" aria-hidden="true">📦</span>
+          <h3 class="proc-title" data-ar="التسليم" data-en="Delivery">التسليم</h3>
+          <p class="proc-desc" data-ar="بتستلم الملفات النهائية جاهزة للنشر، والملفات المصدرية لو هتحتاجها بعدين." data-en="You get the final files ready to publish, plus the source files if you need them later.">بتستلم الملفات النهائية جاهزة للنشر، والملفات المصدرية لو هتحتاجها بعدين.</p>
+        </div>
+      </div>
+    </div>
+    <div class="proc-cta reveal">
+      <a class="btn-prim" href="#order" data-ar="املأ البريف في دقيقة" data-en="Fill the brief in a minute">املأ البريف في دقيقة</a>
+    </div>
   </div>
 </section>
 
@@ -2256,6 +2332,19 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
   window.addEventListener('resize',q);
   window.addEventListener('load',upd);
   upd();
+})();
+
+</script>
+<script>
+/* ===== PROCESS CONNECTOR LINE ===== */
+(function(){
+  var g=document.getElementById('procGrid');
+  if(!g)return;
+  if(!('IntersectionObserver' in window)){g.classList.add('in');return}
+  var io=new IntersectionObserver(function(es){
+    for(var i=0;i<es.length;i++){if(es[i].isIntersecting){g.classList.add('in');io.disconnect();break}}
+  },{threshold:.25});
+  io.observe(g);
 })();
 
 </script>
