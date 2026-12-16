@@ -1883,39 +1883,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 let admUnlocked=false;
 let admTestiData=[],admPortData=[],admChatData={};
 
-// Secret combo: click graphic design card 11 times
-let admClicks=0,admTimer=null;
-const COMBO_TARGET=11;
-
-// No visual indicator — secret combo stays invisible
-function updateComboDots(){} // silent
-function resetCombo(){admClicks=0;}
-
-// Attach to graphic design service card (first .srv-card)
-document.addEventListener('DOMContentLoaded',()=>{
-  const gfxCard=document.querySelector('.srv-card');
-  if(gfxCard){
-    gfxCard.addEventListener('click',()=>{
-      admClicks++;updateComboDots();
-      clearTimeout(admTimer);
-      if(admClicks>=COMBO_TARGET){resetCombo();setTimeout(revealAdminLogin,250);return;}
-      admTimer=setTimeout(resetCombo,3500);
-    });
-  }
-});
-// Fallback: also try to attach after page loads
-window.addEventListener('load',()=>{
-  const gfxCard=document.querySelector('.srv-card');
-  if(gfxCard&&!gfxCard._admBound){
-    gfxCard._admBound=true;
-    gfxCard.addEventListener('click',()=>{
-      admClicks++;updateComboDots();
-      clearTimeout(admTimer);
-      if(admClicks>=COMBO_TARGET){resetCombo();setTimeout(revealAdminLogin,250);return;}
-      admTimer=setTimeout(resetCombo,3500);
-    });
-  }
-});
 
 // Reveals the panel with the LOGIN screen only — actual access still requires the real password via Firebase Auth
 function revealAdminLogin(){
@@ -1959,7 +1926,7 @@ function admLogout(){
     showToast('تم تسجيل الخروج 👋');
   });
 }
-// Stay logged in across visits on this browser: if a valid admin session exists, unlock silently (panel stays hidden until the secret combo is used)
+// Keep the Firebase session state; the panel stays closed until explicitly opened.
 fbAuth.onAuthStateChanged(user=>{admUnlocked=!!user;if(user)admResetIdle()});
 
 // ===== ADMIN v2: password reveal, idle lock, /admin route =====
@@ -1989,8 +1956,8 @@ document.addEventListener('keydown',e=>{
 });
 // /admin is served by 404.html, which forwards to /?admin=1
 (function(){
-  const q=location.search||'',h=location.hash||'';
-  if(q.indexOf('admin=1')>-1||h==='#admin'){
+  const q=location.search||'';
+  if(q.indexOf('admin=1')>-1){
     setTimeout(()=>{
       revealAdminLogin();
       if(history.replaceState)history.replaceState(null,'',location.pathname);
@@ -2281,4 +2248,4 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
 </script>
   <script src="extra-sites.js"></script>
 </body>
-         </html>
+                                                   </html>
