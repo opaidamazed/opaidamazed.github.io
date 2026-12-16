@@ -586,6 +586,13 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 .scroll-top{position:fixed;bottom:24px;left:24px;z-index:2000;width:50px;height:50px;border-radius:50%;background:rgba(36,0,70,.82);border:1px solid var(--bdr);color:var(--c6);font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(14px);transition:all .35s cubic-bezier(.4,0,.2,1);opacity:0;transform:translateY(20px);pointer-events:none}
 .scroll-top.vis{opacity:1;transform:none;pointer-events:all}
 .scroll-top:hover{background:linear-gradient(135deg,var(--c3),var(--c5));border-color:var(--c5);color:#fff;box-shadow:var(--glow);transform:translateY(-4px)}
+/* ===== SCROLL PROGRESS ===== */
+.scroll-progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:1200;pointer-events:none}
+.scroll-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c3),var(--c5),var(--c6));box-shadow:0 0 12px rgba(157,78,221,.65)}
+.st-ring{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);transform:rotate(-90deg);pointer-events:none}
+.st-ring circle{fill:none;stroke:var(--c6);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .12s linear;opacity:.85}
+.scroll-top:hover .st-ring circle{stroke:#fff;opacity:1}
+
 
 /* ===== ADMIN DASHBOARD ===== */
 #adminPanel{position:fixed;inset:0;z-index:9999;background:rgba(16,0,43,.98);backdrop-filter:blur(24px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease;overflow-y:auto}
@@ -838,6 +845,7 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
 }
 </script>
 </head>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
 <body>
 
 <!-- NAV -->
@@ -2227,6 +2235,29 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
     });
   });
 })();
+</script>
+<script>
+/* ===== SCROLL PROGRESS BAR + BACK-TO-TOP RING ===== */
+(function(){
+  var bar=document.querySelector('.scroll-progress span');
+  var ring=document.querySelector('.st-ring circle');
+  var raf=0;
+  function upd(){
+    raf=0;
+    var doc=document.documentElement;
+    var h=(doc.scrollHeight||0)-window.innerHeight;
+    var y=window.pageYOffset||doc.scrollTop||0;
+    var p=h>0?Math.min(1,Math.max(0,y/h)):0;
+    if(bar)bar.style.width=(p*100).toFixed(2)+'%';
+    if(ring)ring.style.strokeDashoffset=(100-p*100).toFixed(2);
+  }
+  function q(){if(!raf)raf=requestAnimationFrame(upd)}
+  window.addEventListener('scroll',q,{passive:true});
+  window.addEventListener('resize',q);
+  window.addEventListener('load',upd);
+  upd();
+})();
+
 </script>
   <script src="extra-sites.js"></script>
 </body>
