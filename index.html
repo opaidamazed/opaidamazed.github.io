@@ -103,11 +103,6 @@ button{cursor:pointer;font-family:var(--fb)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(to bottom,var(--c3),var(--c5),var(--c6));border-radius:10px}
 ::-webkit-scrollbar-thumb:hover{box-shadow:0 0 8px var(--c5)}
 
-/* STARS */
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.star{position:absolute;background:#fff;border-radius:50%;opacity:0;animation:twinkle var(--d,3s) ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:0;transform:scale(1)}50%{opacity:var(--o,.5);transform:scale(1.3)}}
-
 /* LAYOUT */
 section{position:relative;z-index:1}
 .container{max-width:1180px;margin:0 auto;padding:0 2rem}
@@ -118,9 +113,9 @@ section{position:relative;z-index:1}
 .reveal.vis{opacity:1;transform:none}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:all var(--tr)}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.7rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:all var(--tr)}
 nav.sc{background:rgba(16,0,43,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--bdr)}
-.nav-logo{font-family:var(--fh);font-size:2rem;letter-spacing:.12em;color:var(--c7);text-shadow:var(--glow)}
+.nav-logo{font-family:var(--fh);font-size:1.75rem;letter-spacing:.12em;color:var(--c7);text-shadow:var(--glow)}
 .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
 .nav-links a{font-size:.88rem;font-weight:500;color:var(--c6);transition:color var(--tr);position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--c5);transition:width var(--tr)}
@@ -845,8 +840,6 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
 </head>
 <body>
 
-<div class="stars" id="stars"></div>
-
 <!-- NAV -->
 <nav id="nav">
   <div class="nav-logo">OPAIDA</div>
@@ -1473,17 +1466,6 @@ const TESTIS=[
   {name:'أ/ إسلام البدراوي',role:'معلم العلوم والكيمياء',av:'إب',text:'تعاملت مع عبيدة في أكتر من مشروع وكل مرة بيتجاوز التوقعات. بيدي رأيه وبيحسن الفكرة مش بس بينفذها.',stars:5},
   {name:'أ/ أشرف محمد',role:'المسئول الإعلاني — مدرسة جمال عبدالناصر',av:'أش',text:'كل المواد الدعائية اللي عملها عبيدة كانت تمام وزيادة. سرعة في التنفيذ، جودة عالية، وتواصل سهل وسريع.',stars:5},
 ];
-
-// ===== STARS =====
-(function(){
-  const c=document.getElementById('stars');
-  for(let i=0;i<75;i++){
-    const s=document.createElement('div');
-    s.className='star';
-    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*2+1}px;height:${Math.random()*2+1}px;--d:${2+Math.random()*4}s;--o:${.3+Math.random()*.65};animation-delay:${Math.random()*4}s`;
-    c.appendChild(s);
-  }
-})();
 
 // ===== CLIENT MARQUEE =====
 (function(){
