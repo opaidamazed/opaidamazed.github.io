@@ -621,6 +621,56 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 }
 @media(prefers-reduced-motion:reduce){.proc-line i{transition:none}}
 
+/* ===== ORDER / BRIEF FORM ===== */
+#orderPage{position:fixed;inset:0;z-index:2100;background:rgba(16,0,43,.97);backdrop-filter:blur(20px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s ease;overflow-y:auto;padding:2rem}
+#orderPage.open{opacity:1;pointer-events:all}
+.ord-wrap{width:100%;max-width:660px;margin:auto}
+.ord-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:2rem}
+.ord-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c5);margin-bottom:.5rem}
+.ord-title{font-family:var(--fh);font-size:clamp(1.9rem,5vw,2.6rem);color:var(--c7);text-shadow:var(--glow);line-height:1.2}
+.ord-sub{font-size:.9rem;color:var(--c5);margin-top:.6rem;font-weight:300;line-height:1.7}
+.ord-close{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--bdr);color:var(--c6);font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
+.ord-close:hover{background:var(--c3);color:#fff;border-color:var(--c5)}
+.ord-form{background:var(--glass);border:1px solid var(--bdr);border-radius:22px;padding:1.8rem;backdrop-filter:blur(12px)}
+.ord-field{border:none;margin-bottom:1.5rem;padding:0}
+.ord-legend{display:block;font-size:.82rem;color:var(--c6);margin-bottom:.8rem;font-weight:600;padding:0}
+.ord-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.ord-tile{display:flex;align-items:center;gap:.6rem;padding:.85rem 1rem;border-radius:14px;border:1px solid var(--bdr);background:rgba(36,0,70,.5);cursor:pointer;transition:all var(--tr);font-size:.86rem;color:var(--c6)}
+.ord-tile:hover{border-color:var(--c5);background:rgba(90,24,154,.35)}
+.ord-tile input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.ord-tile-ic{font-size:1.1rem;line-height:1}
+.ord-tile.on{border-color:var(--c5);background:rgba(90,24,154,.55);box-shadow:var(--glow);color:#fff}
+.ord-pills{display:flex;gap:.55rem;flex-wrap:wrap}
+.ord-pill{position:relative;padding:.55rem 1.1rem;border-radius:100px;border:1px solid var(--bdr);background:rgba(36,0,70,.5);color:var(--c5);font-size:.82rem;cursor:pointer;transition:all var(--tr)}
+.ord-pill:hover{border-color:var(--c5);color:var(--c6)}
+.ord-pill input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.ord-pill.on{border-color:var(--c5);background:linear-gradient(135deg,var(--c3),var(--c5));color:#fff;box-shadow:var(--glow)}
+.ord-inp,.ord-area{width:100%;background:rgba(36,0,70,.5);border:1px solid var(--bdr);border-radius:12px;padding:.8rem 1rem;color:var(--c7);font-family:var(--fb);font-size:.9rem;outline:none;transition:border-color var(--tr);text-align:start}
+.ord-inp:focus,.ord-area:focus{border-color:var(--c5)}
+.ord-area{resize:vertical;min-height:104px;line-height:1.8}
+.ord-inp::placeholder,.ord-area::placeholder{color:rgba(157,78,221,.6)}
+.ord-field.bad .ord-inp,.ord-field.bad .ord-area,.ord-field.bad .ord-tiles,.ord-field.bad .ord-pills{border-color:#f43f5e}
+.ord-err{display:none;font-size:.76rem;color:#fb7185;margin-top:.5rem}
+.ord-err.show{display:block}
+.ord-hp{position:absolute;bottom:0;inset-inline-start:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.ord-submit{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;border:none;border-radius:100px;padding:.95rem 1.5rem;background:linear-gradient(135deg,var(--c3),var(--c5));color:#fff;font-family:var(--fb);font-size:.95rem;font-weight:600;box-shadow:0 4px 22px rgba(90,24,154,.4);transition:all var(--tr);margin-top:.3rem}
+.ord-submit:hover{transform:translateY(-2px);box-shadow:var(--glow2)}
+.ord-submit[disabled]{opacity:.7;cursor:default;transform:none}
+.ord-note{font-size:.73rem;color:rgba(157,78,221,.75);text-align:center;margin-top:.9rem;line-height:1.7}
+.ord-done{background:var(--glass);border:1px solid var(--bdr);border-radius:22px;padding:2.6rem 1.8rem;text-align:center;backdrop-filter:blur(12px)}
+.ord-done-ic{width:62px;height:62px;margin:0 auto 1.2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff;background:linear-gradient(135deg,var(--c3),var(--c5));box-shadow:var(--glow)}
+.ord-done h3{font-family:var(--fh);font-size:1.35rem;color:var(--c7);margin-bottom:.7rem}
+.ord-done p{font-size:.88rem;color:var(--c5);line-height:1.85;margin-bottom:1.5rem}
+.ord-again{background:transparent;border:1px solid var(--c5);color:var(--c6);padding:.6rem 1.4rem;border-radius:100px;font-size:.83rem;font-family:var(--fb);margin-top:.7rem;transition:all var(--tr)}
+.ord-again:hover{background:rgba(157,78,221,.15)}
+@media(max-width:520px){
+  #orderPage{padding:1.1rem}
+  .ord-form{padding:1.2rem;border-radius:18px}
+  .ord-tiles{grid-template-columns:1fr}
+  .ord-title{font-size:1.7rem}
+  .ord-sub{font-size:.82rem}
+}
+@media(prefers-reduced-motion:reduce){.st-ring circle{transition:none}}
 
 /* ===== ADMIN DASHBOARD ===== */
 #adminPanel{position:fixed;inset:0;z-index:9999;background:rgba(16,0,43,.98);backdrop-filter:blur(24px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease;overflow-y:auto}
@@ -1149,6 +1199,7 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
     <div class="contact-inner">
       <div class="sec-head"><h2 class="sec-title reveal" data-ar="خلينا نشتغل سوا" data-en="Let's Work Together">خلينا نشتغل سوا</h2><p class="sec-sub reveal" data-ar="عندك مشروع؟ أنا مستعد" data-en="Got a project? I'm ready">عندك مشروع؟ أنا مستعد</p></div>
       <p class="contact-text reveal" data-ar="مش مجرد مصمم — أنا شريكك في بناء حضورك الرقمي. بعتلي رسالة وأنا هرد في أقرب وقت." data-en="Not just a designer — I'm your partner in building your digital presence. Send me a message and I'll respond ASAP.">مش مجرد مصمم — أنا شريكك في بناء حضورك الرقمي. بعتلي رسالة وأنا هرد في أقرب وقت.</p>
+      <div class="contact-cta reveal"><a href="#order" class="btn-prim ord-cta" data-ar="اطلب تصميم 📝" data-en="Request a Design 📝">اطلب تصميم 📝</a></div>
       <div class="contact-btns reveal">
         <a href="https://wa.me/201223093974" target="_blank" class="btn-wa">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -1282,6 +1333,78 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
 </footer>
 
 <!-- SITES OVERLAY -->
+<!-- ORDER / BRIEF FORM -->
+<div id="orderPage" role="dialog" aria-modal="true" aria-labelledby="ordTitle" aria-hidden="true">
+  <div class="ord-wrap">
+    <div class="ord-hdr">
+      <div>
+        <p class="ord-label" data-ar="// بريف المشروع" data-en="// Project Brief">// بريف المشروع</p>
+        <h2 class="ord-title" id="ordTitle" data-ar="اطلب تصميم" data-en="Request a Design">اطلب تصميم</h2>
+        <p class="ord-sub" data-ar="دقيقة واحدة، وبعدها بريف كامل يوصلني على واتساب." data-en="One minute, and a full brief lands on my WhatsApp.">دقيقة واحدة، وبعدها بريف كامل يوصلني على واتساب.</p>
+      </div>
+      <button class="ord-close" id="ordClose" type="button" aria-label="إغلاق">✕</button>
+    </div>
+
+    <form class="ord-form" id="ordForm" novalidate>
+      <fieldset class="ord-field" id="fType">
+        <legend class="ord-legend" data-ar="نوع الشغل" data-en="Type of work">نوع الشغل</legend>
+        <div class="ord-tiles" id="ordTypes">
+          <label class="ord-tile"><input type="radio" name="ordType" value="سوشيال ميديا"><span class="ord-tile-ic" aria-hidden="true">📱</span><span class="ord-tile-t" data-ar="سوشيال ميديا" data-en="Social media">سوشيال ميديا</span></label>
+          <label class="ord-tile"><input type="radio" name="ordType" value="تصميمات تعليمية"><span class="ord-tile-ic" aria-hidden="true">📚</span><span class="ord-tile-t" data-ar="تصميمات تعليمية" data-en="Educational designs">تصميمات تعليمية</span></label>
+          <label class="ord-tile"><input type="radio" name="ordType" value="هوية بصرية"><span class="ord-tile-ic" aria-hidden="true">🎨</span><span class="ord-tile-t" data-ar="هوية بصرية" data-en="Brand identity">هوية بصرية</span></label>
+          <label class="ord-tile"><input type="radio" name="ordType" value="موقع ويب"><span class="ord-tile-ic" aria-hidden="true">💻</span><span class="ord-tile-t" data-ar="موقع ويب" data-en="Website">موقع ويب</span></label>
+        </div>
+        <p class="ord-err" id="eType"></p>
+      </fieldset>
+
+      <div class="ord-field" id="fName">
+        <label class="ord-legend" for="ordName" data-ar="اسمك" data-en="Your name">اسمك</label>
+        <input class="ord-inp" type="text" id="ordName" name="name" autocomplete="name" data-ar-ph="الاسم اللي أناديك بيه" data-en-ph="The name I should call you">
+        <p class="ord-err" id="eName"></p>
+      </div>
+
+      <div class="ord-field" id="fIdea">
+        <label class="ord-legend" for="ordIdea" data-ar="فكرة المشروع" data-en="The idea">فكرة المشروع</label>
+        <textarea class="ord-area" id="ordIdea" name="idea" rows="4" data-ar-ph="اكتب في سطرين: الشغل بيخص مين، وإيه اللي محتاجه، وفيه أي تفاصيل مهمة؟" data-en-ph="Two lines: who is it for, what do you need, and anything important about it?"></textarea>
+        <p class="ord-err" id="eIdea"></p>
+      </div>
+
+      <div class="ord-field" id="fContact">
+        <label class="ord-legend" for="ordContact" data-ar="وسيلة التواصل" data-en="How to reach you">وسيلة التواصل</label>
+        <input class="ord-inp" type="text" id="ordContact" name="contact" autocomplete="tel" data-ar-ph="رقم واتساب أو إيميل" data-en-ph="WhatsApp number or email">
+        <p class="ord-err" id="eContact"></p>
+      </div>
+
+      <fieldset class="ord-field" id="fWhen">
+        <legend class="ord-legend" data-ar="الموعد" data-en="Deadline">الموعد</legend>
+        <div class="ord-pills" id="ordWhen">
+          <label class="ord-pill"><input type="radio" name="ordWhen" value="أقرب وقت"><span data-ar="أقرب وقت" data-en="As soon as possible">أقرب وقت</span></label>
+          <label class="ord-pill"><input type="radio" name="ordWhen" value="خلال أسبوع"><span data-ar="خلال أسبوع" data-en="Within a week">خلال أسبوع</span></label>
+          <label class="ord-pill"><input type="radio" name="ordWhen" value="خلال أسبوعين"><span data-ar="خلال أسبوعين" data-en="Within two weeks">خلال أسبوعين</span></label>
+          <label class="ord-pill"><input type="radio" name="ordWhen" value="مفيش استعجال"><span data-ar="مفيش استعجال" data-en="No rush">مفيش استعجال</span></label>
+        </div>
+        <p class="ord-err" id="eWhen"></p>
+      </fieldset>
+
+      <div class="ord-hp" aria-hidden="true">
+        <label for="ordHp">Website</label>
+        <input type="text" id="ordHp" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="ord-submit" type="submit" id="ordSubmit"><span id="ordSubmitTxt" data-ar="ابعت البريف على واتساب" data-en="Send the brief on WhatsApp">ابعت البريف على واتساب</span></button>
+      <p class="ord-note" data-ar="مفيش بيانات بتتخزن عندي. الرسالة بتفتح في واتساب وانت اللي بتبعتها." data-en="Nothing is stored on my side. The message opens in WhatsApp and you send it.">مفيش بيانات بتتخزن عندي. الرسالة بتفتح في واتساب وانت اللي بتبعتها.</p>
+    </form>
+
+    <div class="ord-done" id="ordDone" hidden>
+      <div class="ord-done-ic" aria-hidden="true">✓</div>
+      <h3 data-ar="البريف جاهز" data-en="Your brief is ready">البريف جاهز</h3>
+      <p data-ar="فتحت واتساب في تاب جديد والرسالة مكتوبة جاهزة. اضغط إرسال وبس." data-en="WhatsApp opened in a new tab with the message written for you. Just press send.">فتحت واتساب في تاب جديد والرسالة مكتوبة جاهزة. اضغط إرسال وبس.</p>
+      <a class="ord-submit" id="ordWaLink" href="#" target="_blank" rel="noopener"><span data-ar="افتح واتساب تاني" data-en="Open WhatsApp again">افتح واتساب تاني</span></a>
+      <button class="ord-again" type="button" id="ordAgain" data-ar="تعديل البريف" data-en="Edit the brief">تعديل البريف</button>
+    </div>
+  </div>
+</div>
+
 <div id="sitesPage">
   <div class="sp-hdr">
     <h2 class="sp-title" data-ar="المواقع اللي بنيتها" data-en="Sites I Built">المواقع اللي بنيتها</h2>
@@ -2347,6 +2470,155 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
   io.observe(g);
 })();
 
+</script>
+<script>
+/* ===== ORDER / BRIEF FORM ===== */
+(function(){
+  var page=document.getElementById('orderPage');
+  var form=document.getElementById('ordForm');
+  var doneBox=document.getElementById('ordDone');
+  var formBox=document.getElementById('ordForm');
+  if(!page||!form||!doneBox)return;
+  var WA='https://wa.me/201223093974?text=';
+  var isOpen=false;
+  var MSG={
+    Type:{ar:'اختار نوع الشغل',en:'Pick a type of work'},
+    Name:{ar:'اكتب اسمك',en:'Enter your name'},
+    Idea:{ar:'اكتب فكرة المشروع في سطرين على الأقل',en:'Describe the project in at least a couple of lines'},
+    Contact:{ar:'اكتب رقم واتساب أو إيميل للتواصل',en:'Add a WhatsApp number or an email'},
+    When:{ar:'اختار الموعد',en:'Pick a deadline'}
+  };
+  function lang(){return document.documentElement.lang==='en'?'en':'ar'}
+  function val(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+  function txt(id){var e=document.getElementById(id);return e?e.value.trim():''}
+  function el(id){return document.getElementById(id)}
+
+  function placeholders(){
+    var l=lang();
+    var list=form.querySelectorAll('[data-ar-ph]');
+    for(var i=0;i<list.length;i++){
+      list[i].placeholder=l==='ar'?list[i].getAttribute('data-ar-ph'):list[i].getAttribute('data-en-ph');
+    }
+  }
+  function syncTiles(){
+    var t=page.querySelectorAll('.ord-tile');
+    for(var i=0;i<t.length;i++){var inp=t[i].querySelector('input');t[i].classList.toggle('on',!!(inp&&inp.checked))}
+    var p=page.querySelectorAll('.ord-pill');
+    for(var j=0;j<p.length;j++){var pi=p[j].querySelector('input');p[j].classList.toggle('on',!!(pi&&pi.checked))}
+  }
+  function setErr(key,bad){
+    var f=el('f'+key),e=el('e'+key);
+    if(!f||!e)return;
+    if(bad){f.classList.add('bad');e.textContent=MSG[key][lang()];e.classList.add('show')}
+    else{f.classList.remove('bad');e.textContent='';e.classList.remove('show')}
+  }
+  function validContact(v){
+    if((v.match(/\d/g)||[]).length>=8)return true;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function check(){
+    var bad=[];
+    if(!val('ordType')){setErr('Type',1);bad.push('Type')}else setErr('Type',0);
+    if(txt('ordName').length<2){setErr('Name',1);bad.push('Name')}else setErr('Name',0);
+    if(txt('ordIdea').length<10){setErr('Idea',1);bad.push('Idea')}else setErr('Idea',0);
+    if(!validContact(txt('ordContact'))){setErr('Contact',1);bad.push('Contact')}else setErr('Contact',0);
+    if(!val('ordWhen')){setErr('When',1);bad.push('When')}else setErr('When',0);
+    return bad;
+  }
+  function brief(){
+    return 'مرحبًا عبيدة 👋\nعندي مشروع جديد:\n\n'
+      +'• نوع الشغل: '+val('ordType')+'\n'
+      +'• الاسم: '+txt('ordName')+'\n'
+      +'• الفكرة: '+txt('ordIdea')+'\n'
+      +'• التواصل: '+txt('ordContact')+'\n'
+      +'• الموعد: '+val('ordWhen');
+  }
+  function waUrl(){return WA+encodeURIComponent(brief())}
+  function submitLabel(){
+    var l=el('ordSubmitTxt');
+    if(l)l.textContent=lang()==='ar'?'ابعت البريف على واتساب':'Send the brief on WhatsApp';
+  }
+  function showDone(url){
+    var a=el('ordWaLink');
+    if(a&&url)a.href=url;
+    formBox.hidden=true;
+    doneBox.hidden=false;
+    page.scrollTop=0;
+    submitLabel();
+    var b=el('ordSubmit');
+    if(b)b.disabled=false;
+  }
+  function showForm(){
+    doneBox.hidden=true;
+    formBox.hidden=false;
+    page.scrollTop=0;
+  }
+  function openOrder(){
+    isOpen=true;
+    page.classList.add('open');
+    page.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    placeholders();syncTiles();
+  }
+  function closeOrder(){
+    isOpen=false;
+    page.classList.remove('open');
+    page.setAttribute('aria-hidden','true');
+    var sp=el('sitesPage');
+    if(!sp||!sp.classList.contains('open'))document.body.style.overflow='';
+  }
+  function clearHash(){
+    if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+  }
+  function syncHash(){
+    if(location.hash==='#order'){if(!isOpen)openOrder()}
+    else if(isOpen)closeOrder();
+  }
+  window.addEventListener('hashchange',syncHash);
+  el('ordClose').addEventListener('click',function(){clearHash();closeOrder()});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&isOpen){clearHash();closeOrder()}
+  });
+  page.addEventListener('change',function(e){
+    if(!e.target||e.target.type!=='radio')return;
+    syncTiles();
+    var f=e.target.closest('.ord-field');
+    if(!f)return;
+    var key=f.id.slice(1),er=el('e'+key);
+    if(er){er.textContent='';er.classList.remove('show')}
+    f.classList.remove('bad');
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var hp=el('ordHp');
+    if(hp&&hp.value){showDone('');return}
+    var bad=check();
+    if(bad.length){
+      var f=el('f'+bad[0]);
+      if(f){var t=f.querySelector('input,textarea');if(t)t.focus()}
+      return;
+    }
+    var url=waUrl();
+    var btn=el('ordSubmit'),lab=el('ordSubmitTxt');
+    if(btn)btn.disabled=true;
+    if(lab)lab.textContent=lang()==='ar'?'جاري تجهيز الرسالة…':'Preparing the message…';
+    try{window.open(url,'_blank')}catch(err){}
+    showDone(url);
+  });
+  el('ordAgain').addEventListener('click',showForm);
+  var lb=el('langBtn');
+  if(lb)lb.addEventListener('click',function(){
+    setTimeout(function(){
+      placeholders();
+      for(var k in MSG){
+        var er=el('e'+k);
+        if(er&&er.classList.contains('show'))er.textContent=MSG[k][lang()];
+      }
+      submitLabel();
+    },0);
+  });
+  placeholders();syncTiles();syncHash();
+})();
 </script>
   <script src="extra-sites.js"></script>
 </body>
