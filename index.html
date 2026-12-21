@@ -184,7 +184,8 @@ nav.sc{background:rgba(16,0,43,.88);backdrop-filter:blur(18px);border-bottom:1px
 .srv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--c3),var(--c5));opacity:0;transition:opacity var(--tr)}
 .srv-card:hover{border-color:rgba(157,78,221,.5);transform:translateY(-7px);box-shadow:0 20px 45px rgba(0,0,0,.3),var(--glow)}
 .srv-card:hover::before{opacity:1}
-.srv-icon{font-size:2.4rem;margin-bottom:1.4rem;display:block}
+.srv-icon{display:block;margin-bottom:1.2rem;line-height:0}
+.srv-icon img{width:52px;height:52px;display:block}
 .srv-title{font-family:var(--fh);font-size:1.25rem;font-weight:600;color:var(--c7);margin-bottom:.9rem}
 .srv-desc{font-size:.88rem;line-height:1.85;color:rgba(199,125,255,.68);margin-bottom:1.4rem}
 .srv-feats{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
@@ -1009,7 +1010,7 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
     <div class="sec-head"><h2 class="sec-title reveal" data-ar="الخدمات" data-en="Services">الخدمات</h2><p class="sec-sub reveal" data-ar="كل حاجة محتاجها لتبني حضورك الرقمي" data-en="Everything you need to build your digital presence">كل حاجة محتاجها لتبني حضورك الرقمي</p></div>
     <div class="srv-grid">
       <div class="srv-card reveal">
-        <span class="srv-icon">🎨</span>
+        <span class="srv-icon"><img src="assets/icons/graphic-design.svg" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
         <h3 class="srv-title" data-ar="الجرافيك ديزاين" data-en="Graphic Design">الجرافيك ديزاين</h3>
         <p class="srv-desc" data-ar="تصاميم بصرية تعبر عن هويتك وتفرق في السوق." data-en="Visual designs that express your identity and stand out in the market.">تصاميم بصرية تعبر عن هويتك وتفرق في السوق.</p>
         <ul class="srv-feats">
@@ -1020,7 +1021,7 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
         </ul>
       </div>
       <div class="srv-card reveal">
-        <span class="srv-icon">💻</span>
+        <span class="srv-icon"><img src="assets/icons/web-design.svg" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
         <h3 class="srv-title" data-ar="تصميم الويب" data-en="Web Design">تصميم الويب</h3>
         <p class="srv-desc" data-ar="مواقع ويب احترافية سريعة وعلى مستوى عالمي. مش بس جميلة — فعّالة وبتحقق نتائج." data-en="Professional, fast, world-class websites. Not just beautiful — effective and results-driven.">مواقع ويب احترافية سريعة وعلى مستوى عالمي. مش بس جميلة — فعّالة وبتحقق نتائج.</p>
         <ul class="srv-feats">
@@ -1032,7 +1033,7 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
         <button class="btn-srv" onclick="openSites()" data-ar="شاهد أعمالي 🌐" data-en="View My Sites 🌐">شاهد أعمالي 🌐</button>
       </div>
       <div class="srv-card reveal">
-        <span class="srv-icon">🎬</span>
+        <span class="srv-icon"><img src="assets/icons/video-editing.svg" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
         <h3 class="srv-title" data-ar="مونتاج الفيديوهات" data-en="Video Editing">مونتاج الفيديوهات</h3>
         <p class="srv-desc" data-ar="مونتاج احترافي يحول اللقطات العادية لمحتوى مميز وجذاب يزيد التفاعل." data-en="Professional editing that turns raw footage into compelling content.">مونتاج احترافي يحول اللقطات العادية لمحتوى مميز وجذاب يزيد التفاعل.</p>
         <ul class="srv-feats">
