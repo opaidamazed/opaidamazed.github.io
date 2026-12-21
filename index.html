@@ -197,7 +197,7 @@ nav.sc{background:rgba(16,0,43,.88);backdrop-filter:blur(18px);border-bottom:1px
 /* PORTFOLIO */
 #portfolio{padding:7rem 0}
 .filter-bar{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
-.fb{background:transparent;border:1px solid var(--bdr);color:var(--c5);padding:.48rem 1.35rem;border-radius:100px;font-size:.85rem;font-family:var(--fb);transition:all var(--tr)}
+.fb{display:inline-flex;align-items:center;gap:.42rem;background:transparent;border:1px solid var(--bdr);color:var(--c5);padding:.48rem 1.35rem;border-radius:100px;font-size:.85rem;font-family:var(--fb);transition:all var(--tr)}
 .fb:hover,.fb.active{background:var(--c3);border-color:var(--c4);color:#fff;box-shadow:var(--glow)}
 .pgrid{column-count:3;column-gap:1.2rem}
 .pitem{display:inline-block;width:100%;margin:0 0 1.2rem;break-inside:avoid;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative;background:var(--c1);border:1px solid var(--bdr);transition:all var(--tr)}
@@ -769,6 +769,40 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 .marquee-item img{display:block;width:auto;height:var(--lh,56px);opacity:.5;transition:opacity .45s ease,transform .45s ease}
 .marquee-item:hover img{opacity:.95;transform:translateY(-2px)}
 
+/* TYPE TICKER */
+.ticker{position:relative;overflow:hidden;direction:ltr;padding:1.15rem 0;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);background:linear-gradient(90deg,rgba(36,0,70,.5),rgba(60,9,108,.22),rgba(36,0,70,.5))}
+.ticker-track{display:flex;align-items:center;width:max-content;animation:tickerMove 40s linear infinite}
+.ticker[dir="rtl"] .ticker-track{animation-direction:reverse}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-item{flex:0 0 auto;display:inline-flex;align-items:center;gap:1.5rem;padding-left:1.5rem;font-family:var(--fh);font-weight:700;font-size:clamp(1.45rem,4vw,2.7rem);line-height:1.55;letter-spacing:.05em;white-space:nowrap;color:var(--c6);text-shadow:0 0 24px rgba(157,78,221,.35)}
+.ticker-item:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(199,125,255,.55);text-shadow:none}
+.ticker-dot{font-size:.5em;color:var(--c4);-webkit-text-stroke:0;text-shadow:none}
+@keyframes tickerMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* HERO GLOW */
+.hero-glow{position:absolute;left:50%;top:46%;width:min(940px,125vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(157,78,221,.20) 0%,rgba(123,47,190,.09) 40%,transparent 70%);animation:heroBreath 10s ease-in-out infinite}
+.hero-glow.b{width:min(540px,85vw);background:radial-gradient(circle,rgba(224,170,255,.14) 0%,rgba(157,78,221,.05) 45%,transparent 68%);animation-duration:14s;animation-direction:reverse}
+@keyframes heroBreath{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.13);opacity:1}}
+.hero-spot{position:absolute;left:0;top:0;width:min(620px,85vw);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(199,125,255,.20) 0%,rgba(157,78,221,.09) 42%,transparent 70%);transition:transform .5s ease-out,opacity .9s ease;opacity:0}
+.hero-spot.on{opacity:1}
+
+/* FILTER COUNTS */
+.fb-n{font-size:.7rem;line-height:1.6;min-width:1.5em;text-align:center;padding:0 .38rem;border-radius:100px;background:rgba(157,78,221,.18);color:var(--c6);transition:background var(--tr),color var(--tr)}
+.fb:hover .fb-n,.fb.active .fb-n{background:rgba(255,255,255,.22);color:#fff}
+
+/* LIGHTBOX EXTRAS */
+.lb-count{position:absolute;top:1.3rem;right:1.4rem;direction:ltr;unicode-bidi:isolate;font-family:var(--fh);font-size:.85rem;letter-spacing:.1em;color:rgba(224,170,255,.82);background:rgba(36,0,70,.62);border:1px solid rgba(157,78,221,.32);padding:.22rem .8rem;border-radius:100px}
+.lb-cap{position:absolute;bottom:1.1rem;left:50%;transform:translateX(-50%);max-width:min(90vw,760px);text-align:center;font-size:.85rem;line-height:1.7;color:rgba(224,170,255,.88);background:rgba(16,0,43,.72);border:1px solid rgba(157,78,221,.22);padding:.4rem 1rem;border-radius:14px}
+@media (max-width:600px){.lb-count{top:.9rem;right:.9rem;font-size:.78rem}.lb-cap{bottom:.6rem;font-size:.76rem;padding:.32rem .7rem;max-width:92vw}.lb-close{top:.9rem;left:.9rem;width:38px;height:38px}.lb-nav{width:40px;height:40px;font-size:1.3rem}.lb-prev{right:.6rem}.lb-next{left:.6rem}}
+
+@media (prefers-reduced-motion:reduce){
+  .ticker-track{animation:none!important}
+  .ticker{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ticker::-webkit-scrollbar{display:none}
+  .hero-glow,.hero-spot{animation:none!important;opacity:.7}
+  .hero-spot{display:none}
+}
+
 /* MOTION */
 @keyframes cardIn{from{opacity:0}to{opacity:1}}
 .pitem{animation:cardIn .5s ease backwards}
@@ -949,6 +983,9 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow b" aria-hidden="true"></div>
+  <div class="hero-spot" aria-hidden="true"></div>
   <div class="hero-content">
     <div class="hero-tag"><span class="hero-dot"></span><span data-ar="مصمم جرافيك · ويب · فيديو" data-en="Graphic · Web · Video Designer">مصمم جرافيك · ويب · فيديو</span></div>
     <h1 class="hero-name" aria-label="Opaida Mazed - عبيدة مزيد، مصمم جرافيك ومطوّر مواقع">OPAIDA</h1>
@@ -1048,6 +1085,16 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
   </div>
 </section>
 
+<!-- TYPE TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Graphic Design<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Web Design<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Video Editing<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Brand Identity<span class="ticker-dot">✦</span></span>
+  </div>
+</div>
+
 <!-- PORTFOLIO -->
 <section id="portfolio">
   <div class="container">
@@ -1064,12 +1111,24 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
 </section>
 
 <!-- LIGHTBOX -->
-<div class="lb" id="lb">
-  <button class="lb-close" onclick="closeLb()">✕</button>
-  <button class="lb-nav lb-prev" onclick="navLb(-1)">›</button>
-  <button class="lb-nav lb-next" onclick="navLb(1)">‹</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="معرض الأعمال">
+  <span class="lb-count" id="lbCount" aria-live="polite"></span>
+  <button class="lb-close" onclick="closeLb()" aria-label="إغلاق">✕</button>
+  <button class="lb-nav lb-prev" onclick="navLb(-1)" aria-label="السابق">›</button>
+  <button class="lb-nav lb-next" onclick="navLb(1)" aria-label="التالي">‹</button>
   <img class="lb-img" id="lbImg" src="" alt="" style="display:none">
-  <iframe class="lb-embed" id="lbEmbed" src="" allowfullscreen style="display:none"></iframe>
+  <iframe class="lb-embed" id="lbEmbed" src="" allowfullscreen style="display:none" title="فيديو"></iframe>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<!-- TYPE TICKER (AR) -->
+<div class="ticker" dir="rtl" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">شغل يبان<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">تسليم في الميعاد<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">تعديلات لحد ما يعجبك<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">متابعة بعد النشر<span class="ticker-dot">✦</span></span>
+  </div>
 </div>
 
 <!-- TESTIMONIALS -->
@@ -1359,11 +1418,33 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
         <p class="ord-err" id="eType"></p>
       </fieldset>
 
+      <fieldset class="ord-field" id="fService">
+        <legend class="ord-legend" data-ar="الخدمة المطلوبة" data-en="Service you need">الخدمة المطلوبة</legend>
+        <div class="ord-pills" id="ordServices">
+          <label class="ord-pill"><input type="radio" name="ordService" value="تصميم جرافيك"><span data-ar="تصميم جرافيك" data-en="Graphic design">تصميم جرافيك</span></label>
+          <label class="ord-pill"><input type="radio" name="ordService" value="تصميم ويب"><span data-ar="تصميم ويب" data-en="Web design">تصميم ويب</span></label>
+          <label class="ord-pill"><input type="radio" name="ordService" value="مونتاج فيديو"><span data-ar="مونتاج فيديو" data-en="Video editing">مونتاج فيديو</span></label>
+          <label class="ord-pill"><input type="radio" name="ordService" value="أكتر من حاجة"><span data-ar="أكتر من حاجة" data-en="More than one">أكتر من حاجة</span></label>
+        </div>
+        <p class="ord-err" id="eService"></p>
+      </fieldset>
+
       <div class="ord-field" id="fName">
         <label class="ord-legend" for="ordName" data-ar="اسمك" data-en="Your name">اسمك</label>
         <input class="ord-inp" type="text" id="ordName" name="name" autocomplete="name" data-ar-ph="الاسم اللي أناديك بيه" data-en-ph="The name I should call you">
         <p class="ord-err" id="eName"></p>
       </div>
+
+      <fieldset class="ord-field" id="fWho">
+        <legend class="ord-legend" data-ar="إنت مين؟" data-en="Who are you?">إنت مين؟</legend>
+        <div class="ord-pills" id="ordWho">
+          <label class="ord-pill"><input type="radio" name="ordWho" value="مدرس أو أكاديمية"><span data-ar="مدرس أو أكاديمية" data-en="Teacher / academy">مدرس أو أكاديمية</span></label>
+          <label class="ord-pill"><input type="radio" name="ordWho" value="صاحب براند"><span data-ar="صاحب براند" data-en="Brand owner">صاحب براند</span></label>
+          <label class="ord-pill"><input type="radio" name="ordWho" value="شركة أو مؤسسة"><span data-ar="شركة أو مؤسسة" data-en="Company">شركة أو مؤسسة</span></label>
+          <label class="ord-pill"><input type="radio" name="ordWho" value="طالب"><span data-ar="طالب" data-en="Student">طالب</span></label>
+        </div>
+        <p class="ord-err" id="eWho"></p>
+      </fieldset>
 
       <div class="ord-field" id="fIdea">
         <label class="ord-legend" for="ordIdea" data-ar="فكرة المشروع" data-en="The idea">فكرة المشروع</label>
@@ -1847,8 +1928,20 @@ function initBA(card){
   });
   apply(50);
 }
+function updateFilterCounts(){
+  document.querySelectorAll('.fb').forEach(function(b){
+    const f=b.dataset.f;
+    const n=f==='all'?PORTFOLIO.length:PORTFOLIO.filter(function(i){return catOf(i)===f}).length;
+    let s=b.querySelector('.fb-n');
+    if(!s){s=document.createElement('span');s.className='fb-n';b.appendChild(s)}
+    s.textContent=n;
+    const name=(curLang==='en'?b.dataset.en:b.dataset.ar)||b.textContent;
+    b.setAttribute('aria-label',name+' ('+n+')');
+  });
+}
 function buildPort(){
   const g=document.getElementById('pgrid');g.innerHTML='';g.dataset.cat=curFilter;
+  updateFilterCounts();
   const items=curFilter==='all'?PORTFOLIO:PORTFOLIO.filter(i=>catOf(i)===curFilter);
   g.style.columnCount='';if(items.length===0){g.style.columnCount='1';g.innerHTML=`<p style="text-align:center;color:var(--c5);font-size:.92rem;padding:2.6rem 0">${curLang==='en'?'No work in this section yet':'لسه مفيش أعمال في القسم ده'}</p>`;return;}
   const lbItems=items.filter(i=>(i.src||i.ytId)&&!i.before);
@@ -1889,15 +1982,25 @@ document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',function(
 buildPort();
 
 // ===== LIGHTBOX =====
-let lbItems=[],lbIdx=0;
-function openLb(items,idx){lbItems=items;lbIdx=idx;showLb();document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden'}
+let lbItems=[],lbIdx=0,lbLastFocus=null;
+function openLb(items,idx){lbLastFocus=document.activeElement;lbItems=items;lbIdx=idx;showLb();document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';var c=document.querySelector('.lb-close');if(c){try{c.focus()}catch(_){}}}
 function showLb(){
   const item=lbItems[lbIdx];if(!item)return;
   const img=document.getElementById('lbImg'),emb=document.getElementById('lbEmbed');
+  const cnt=document.getElementById('lbCount'),cap=document.getElementById('lbCap');
+  if(cnt)cnt.textContent=(lbIdx+1)+' / '+lbItems.length;
+  if(cap){
+    const lbl=(curLang==='en'?(item.labelEn||item.label):item.label)||'';
+    cap.textContent=lbl;
+    cap.style.display=lbl?'':'none';
+  }
   if(item.type==='video'&&item.ytId){img.style.display='none';emb.style.display='block';emb.src=`https://www.youtube.com/embed/${item.ytId}?autoplay=1`}
   else{emb.style.display='none';emb.src='';img.style.display='block';img.src=item.src}
+  [lbItems[(lbIdx+1)%lbItems.length],lbItems[(lbIdx-1+lbItems.length)%lbItems.length]].forEach(function(it){
+    if(it&&it.src&&it.type!=='video'){const pre=new Image();pre.src=it.src}
+  });
 }
-function closeLb(){document.getElementById('lb').classList.remove('open');document.getElementById('lbEmbed').src='';document.body.style.overflow=''}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.getElementById('lbEmbed').src='';document.body.style.overflow='';if(lbLastFocus&&lbLastFocus.focus){try{lbLastFocus.focus()}catch(_){}}lbLastFocus=null}
 function navLb(d){lbIdx=(lbIdx+d+lbItems.length)%lbItems.length;showLb()}
 document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLb()});
 document.addEventListener('keydown',e=>{
@@ -1906,6 +2009,21 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')navLb(1);
   if(e.key==='ArrowRight')navLb(-1);
 });
+(function(){
+  const lb=document.getElementById('lb');if(!lb)return;
+  let sx=0,sy=0,tracking=false;
+  lb.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1)return;
+    tracking=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+  },{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(!tracking)return;tracking=false;
+    const t=e.changedTouches[0];if(!t)return;
+    const dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.4)return;
+    if(dx>0)navLb(1);else navLb(-1);
+  },{passive:true});
+})();
 
 // ===== TESTIMONIALS =====
 function renderTestis(data){
@@ -2488,7 +2606,9 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
     Name:{ar:'اكتب اسمك',en:'Enter your name'},
     Idea:{ar:'اكتب فكرة المشروع في سطرين على الأقل',en:'Describe the project in at least a couple of lines'},
     Contact:{ar:'اكتب رقم واتساب أو إيميل للتواصل',en:'Add a WhatsApp number or an email'},
-    When:{ar:'اختار الموعد',en:'Pick a deadline'}
+    When:{ar:'اختار الموعد',en:'Pick a deadline'},
+    Service:{ar:'اختار الخدمة المطلوبة',en:'Pick the service you need'},
+    Who:{ar:'قولي إنت مين',en:'Tell me who you are'}
   };
   function lang(){return document.documentElement.lang==='en'?'en':'ar'}
   function val(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
@@ -2521,7 +2641,9 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
   function check(){
     var bad=[];
     if(!val('ordType')){setErr('Type',1);bad.push('Type')}else setErr('Type',0);
+    if(!val('ordService')){setErr('Service',1);bad.push('Service')}else setErr('Service',0);
     if(txt('ordName').length<2){setErr('Name',1);bad.push('Name')}else setErr('Name',0);
+    if(!val('ordWho')){setErr('Who',1);bad.push('Who')}else setErr('Who',0);
     if(txt('ordIdea').length<10){setErr('Idea',1);bad.push('Idea')}else setErr('Idea',0);
     if(!validContact(txt('ordContact'))){setErr('Contact',1);bad.push('Contact')}else setErr('Contact',0);
     if(!val('ordWhen')){setErr('When',1);bad.push('When')}else setErr('When',0);
@@ -2530,7 +2652,9 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
   function brief(){
     return 'مرحبًا عبيدة 👋\nعندي مشروع جديد:\n\n'
       +'• نوع الشغل: '+val('ordType')+'\n'
+      +'• الخدمة: '+val('ordService')+'\n'
       +'• الاسم: '+txt('ordName')+'\n'
+      +'• إنت مين: '+val('ordWho')+'\n'
       +'• الفكرة: '+txt('ordIdea')+'\n'
       +'• التواصل: '+txt('ordContact')+'\n'
       +'• الموعد: '+val('ordWhen');
@@ -2620,6 +2744,48 @@ document.addEventListener('DOMContentLoaded',highlightOpaida);
     },0);
   });
   placeholders();syncTiles();syncHash();
+})();
+</script>
+<script>
+/* ===== TYPE TICKER + HERO GLOW ===== */
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var tickers=[].slice.call(document.querySelectorAll('.ticker'));
+  tickers.forEach(function(w){
+    var track=w.querySelector('.ticker-track');
+    if(!track)return;
+    var base=[].slice.call(track.children).map(function(n){return n.outerHTML});
+    if(!base.length)return;
+    function build(){
+      var html=base.join('');
+      track.innerHTML=html;
+      var setW=track.scrollWidth||1;
+      var need=Math.max(1,Math.ceil((w.clientWidth*1.1)/setW));
+      var half='';
+      for(var i=0;i<need;i++)half+=html;
+      track.innerHTML=half+half;
+      if(!reduce.matches)track.style.animationDuration=Math.max(18,Math.round(track.scrollWidth/2/62))+'s';
+    }
+    build();
+    var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(build,250)});
+  });
+
+  var hero=document.getElementById('hero');
+  var spot=hero?hero.querySelector('.hero-spot'):null;
+  if(!spot)return;
+  if(reduce.matches||!window.matchMedia('(hover: hover) and (pointer: fine)').matches){spot.style.display='none';return}
+  var raf=0,tx=0,ty=0,shown=false;
+  function draw(){raf=0;spot.style.transform='translate3d('+tx+'px,'+ty+'px,0)'}
+  tx=hero.clientWidth/2-spot.offsetWidth/2;
+  ty=hero.clientHeight/2-spot.offsetHeight/2;
+  spot.style.transform='translate3d('+tx+'px,'+ty+'px,0)';
+  hero.addEventListener('pointermove',function(e){
+    var r=hero.getBoundingClientRect();
+    tx=e.clientX-r.left-spot.offsetWidth/2;
+    ty=e.clientY-r.top-spot.offsetHeight/2;
+    if(!shown){shown=true;spot.classList.add('on')}
+    if(!raf)raf=requestAnimationFrame(draw);
+  },{passive:true});
 })();
 </script>
   <script src="extra-sites.js"></script>
