@@ -299,235 +299,6 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 .sp-desc{font-size:.78rem;color:var(--c5)}
 .sp-tag{display:inline-block;background:rgba(90,24,154,.38);border:1px solid var(--c3);color:var(--c6);font-size:.67rem;padding:.18rem .65rem;border-radius:100px;margin-top:.55rem}
 
-/* ═══════════════════════════════════════════════
-   CHAT OVERLAY — Glassmorphism Premium Design
-   ═══════════════════════════════════════════════ */
-#chatBox{
-  position:fixed;bottom:90px;right:24px;z-index:2100;
-  width:370px;
-  height:560px;
-  border-radius:24px;
-  background:linear-gradient(145deg,rgba(28,0,58,.88) 0%,rgba(20,0,45,.95) 100%);
-  border:1px solid rgba(199,125,255,.22);
-  box-shadow:0 32px 80px rgba(0,0,0,.7),0 0 0 1px rgba(199,125,255,.06),inset 0 1px 0 rgba(255,255,255,.07),var(--glow);
-  backdrop-filter:blur(28px) saturate(1.4);
-  -webkit-backdrop-filter:blur(28px) saturate(1.4);
-  display:flex;flex-direction:column;
-  transform:translateY(24px) scale(.94);opacity:0;pointer-events:none;
-  transition:all .4s cubic-bezier(.34,1.56,.64,1);
-  overflow:hidden
-}
-#chatBox.open{transform:none;opacity:1;pointer-events:all}
-#chatBox::before{
-  content:'';position:absolute;inset:0;border-radius:24px;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 70% 40% at 50% -10%,rgba(157,78,221,.18) 0%,transparent 70%),
-             radial-gradient(ellipse 40% 30% at 90% 110%,rgba(90,24,154,.14) 0%,transparent 60%);
-}
-@media(max-width:480px){
-  #chatBox{
-    right:10px;left:10px;width:auto;
-    bottom:84px;
-    height:auto;
-    max-height:calc(100dvh - 110px);
-  }
-}
-
-/* ── Loading Screen ── */
-.chat-loading{
-  position:absolute;inset:0;z-index:10;
-  background:linear-gradient(145deg,rgba(16,0,43,.97),rgba(28,0,60,.99));
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:1rem;padding:1.5rem 1.8rem;
-  transition:opacity .5s ease;
-  overflow-y:auto;overflow-x:hidden;
-  box-sizing:border-box
-}
-.chat-loading.hide{opacity:0;pointer-events:none}
-.cl-logo-wrap{
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:.2rem;flex-shrink:0
-}
-.cl-logo-ring{
-  width:60px;height:60px;border-radius:50%;
-  background:linear-gradient(135deg,var(--c3),var(--c5));
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.6rem;flex-shrink:0;
-  box-shadow:0 0 24px rgba(157,78,221,.5),0 0 50px rgba(157,78,221,.2);
-  animation:logoBreath 2.5s ease-in-out infinite
-}
-@keyframes logoBreath{0%,100%{box-shadow:0 0 24px rgba(157,78,221,.5),0 0 0 0 rgba(157,78,221,.4)}50%{box-shadow:0 0 32px rgba(157,78,221,.7),0 0 0 10px rgba(157,78,221,0)}}
-.cl-title{font-family:var(--fh);font-size:1.6rem;color:var(--c7);text-shadow:var(--glow);letter-spacing:.1em;text-align:center;flex-shrink:0}
-.cl-title span{color:var(--c5);font-size:.9rem;display:block;font-weight:300;letter-spacing:normal;margin-top:.15rem}
-.cl-steps{display:flex;flex-direction:column;gap:.45rem;width:100%;max-width:260px;flex-shrink:0}
-.cl-step{
-  font-size:.82rem;color:rgba(157,78,221,.55);
-  display:flex;align-items:center;gap:.6rem;
-  padding:.42rem .75rem;border-radius:10px;transition:all .4s ease
-}
-.cl-step.done{
-  color:var(--c6);
-  background:rgba(157,78,221,.1);
-  border:1px solid rgba(157,78,221,.2)
-}
-.cl-step-icon{width:22px;height:22px;border-radius:50%;background:rgba(157,78,221,.15);border:1px solid rgba(157,78,221,.3);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;transition:all .4s}
-.cl-step.done .cl-step-icon{background:var(--c3);border-color:var(--c5);color:#fff}
-.pb-wrap{width:100%;max-width:260px;height:3px;background:rgba(157,78,221,.15);border-radius:10px;overflow:hidden;flex-shrink:0}
-.pb-fill{height:100%;background:linear-gradient(to left,var(--c5),var(--c6),var(--c7));border-radius:10px;width:0%;transition:width .4s ease;box-shadow:0 0 8px rgba(157,78,221,.6)}
-
-/* ── Header ── */
-.chat-hdr{
-  padding:1.1rem 1.4rem;
-  background:linear-gradient(135deg,rgba(36,0,70,.7),rgba(60,9,108,.4));
-  border-bottom:1px solid rgba(199,125,255,.12);
-  display:flex;align-items:center;justify-content:space-between;
-  position:relative;flex-shrink:0
-}
-.chat-hdr::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,rgba(199,125,255,.3),transparent)}
-.chat-bi{display:flex;align-items:center;gap:.85rem}
-.chat-bav{
-  width:44px;height:44px;border-radius:50%;
-  background:linear-gradient(135deg,var(--c3),var(--c5),var(--c6));
-  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
-  box-shadow:0 0 16px rgba(157,78,221,.5),0 0 0 2px rgba(199,125,255,.2);
-  position:relative;flex-shrink:0
-}
-.chat-bav::after{
-  content:'';position:absolute;bottom:1px;right:1px;
-  width:11px;height:11px;border-radius:50%;
-  background:#4ade80;border:2px solid rgba(16,0,43,.9);
-  box-shadow:0 0 6px rgba(74,222,128,.6)
-}
-.chat-binfo{}
-.chat-bname{font-weight:700;color:var(--c7);font-size:.95rem;line-height:1.2}
-.chat-bst{font-size:.71rem;color:#4ade80;display:flex;align-items:center;gap:.35rem;margin-top:.18rem}
-.chat-bst::before{content:'';width:5px;height:5px;border-radius:50%;background:#4ade80;animation:pdot 2s infinite;flex-shrink:0}
-.chat-hdr-acts{display:flex;align-items:center;gap:.5rem}
-.chat-xbtn{
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(199,125,255,.15);
-  color:rgba(199,125,255,.7);
-  width:34px;height:34px;border-radius:50%;font-size:1rem;
-  display:flex;align-items:center;justify-content:center;
-  transition:all var(--tr)
-}
-.chat-xbtn:hover{background:rgba(157,78,221,.3);border-color:var(--c5);color:#fff;transform:rotate(90deg)}
-
-/* ── Messages Area ── */
-.chat-msgs{
-  flex:1;overflow-y:auto;padding:1.2rem 1.1rem;
-  display:flex;flex-direction:column;gap:.85rem;
-  scrollbar-width:thin;scrollbar-color:rgba(157,78,221,.3) transparent
-}
-.chat-msgs::-webkit-scrollbar{width:4px}
-.chat-msgs::-webkit-scrollbar-thumb{background:rgba(157,78,221,.3);border-radius:10px}
-
-/* ── Date separator ── */
-.chat-date-sep{text-align:center;margin:.3rem 0}
-.chat-date-sep span{font-size:.68rem;color:rgba(157,78,221,.45);background:rgba(157,78,221,.08);padding:.2rem .8rem;border-radius:100px;letter-spacing:.05em}
-
-/* ── Typing Dots ── */
-.typing-dots{display:inline-flex;gap:4px;align-items:center;padding:.1rem 0}
-.typing-dots span{width:7px;height:7px;border-radius:50%;background:var(--c5);display:inline-block;animation:typingBounce 1.2s infinite}
-.typing-dots span:nth-child(2){animation-delay:.18s}
-.typing-dots span:nth-child(3){animation-delay:.36s}
-@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
-
-/* ── Message Bubbles ── */
-.msg{display:flex;align-items:flex-end;gap:.5rem;max-width:86%;animation:msgIn .35s cubic-bezier(.34,1.56,.64,1)}
-@keyframes msgIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none scale(1)}}
-.msg.bot{align-self:flex-end;flex-direction:row-reverse}
-.msg.user{align-self:flex-start}
-
-.msg-bub{
-  padding:.75rem 1.05rem;border-radius:20px;
-  font-size:.875rem;line-height:1.7;
-  position:relative;word-break:break-word
-}
-.msg.bot .msg-bub{
-  background:linear-gradient(135deg,rgba(60,9,108,.7) 0%,rgba(36,0,70,.8) 100%);
-  color:var(--c7);border-bottom-left-radius:5px;
-  border:1px solid rgba(157,78,221,.2);
-  box-shadow:0 4px 16px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.05)
-}
-.msg.user .msg-bub{
-  background:linear-gradient(135deg,var(--c3) 0%,var(--c5) 100%);
-  color:#fff;border-bottom-right-radius:5px;
-  border:1px solid rgba(199,125,255,.25);
-  box-shadow:0 4px 18px rgba(90,24,154,.45),0 0 0 1px rgba(199,125,255,.1)
-}
-.msg-bub a{color:var(--c6);text-decoration:underline;text-decoration-color:rgba(199,125,255,.4)}
-
-.msg-av{
-  width:30px;height:30px;border-radius:50%;
-  background:linear-gradient(135deg,var(--c3),var(--c5));
-  display:flex;align-items:center;justify-content:center;
-  font-size:.85rem;flex-shrink:0;
-  box-shadow:0 2px 10px rgba(90,24,154,.4),0 0 0 2px rgba(157,78,221,.15)
-}
-.msg.user .msg-av{background:linear-gradient(135deg,var(--c4),var(--c6))}
-
-.msg-time{font-size:.6rem;color:rgba(157,78,221,.4);margin-top:.3rem;text-align:center;display:block}
-
-/* ── Quick Buttons ── */
-.chat-qbtns{
-  padding:.75rem 1.1rem;
-  display:flex;gap:.45rem;flex-wrap:wrap;
-  border-top:1px solid rgba(199,125,255,.1);
-  background:rgba(16,0,43,.5);
-  backdrop-filter:blur(10px);
-  flex-shrink:0
-}
-.qbtn{
-  background:rgba(60,9,108,.4);
-  border:1px solid rgba(157,78,221,.25);
-  color:var(--c6);padding:.45rem 1rem;border-radius:100px;
-  font-size:.78rem;font-family:var(--fb);
-  transition:all var(--tr);
-  backdrop-filter:blur(8px)
-}
-.qbtn:hover{
-  background:linear-gradient(135deg,var(--c3),var(--c4));
-  border-color:var(--c5);color:#fff;
-  box-shadow:0 4px 14px rgba(90,24,154,.4);
-  transform:translateY(-2px)
-}
-
-/* ── Input Area ── */
-.chat-inp-area{
-  padding:.85rem 1.1rem;
-  background:linear-gradient(135deg,rgba(36,0,70,.6),rgba(20,0,45,.7));
-  border-top:1px solid rgba(199,125,255,.1);
-  display:none;gap:.6rem;align-items:center;
-  backdrop-filter:blur(10px);
-  flex-shrink:0
-}
-.chat-inp-wrap{flex:1;position:relative;display:flex;align-items:center}
-.chat-inp{
-  flex:1;
-  background:rgba(60,9,108,.3);
-  border:1px solid rgba(157,78,221,.2);
-  border-radius:100px;padding:.7rem 1.2rem;
-  color:var(--c7);font-family:var(--fb);font-size:.875rem;
-  outline:none;transition:all var(--tr);direction:rtl;
-  backdrop-filter:blur(8px)
-}
-.chat-inp:focus{
-  border-color:rgba(157,78,221,.55);
-  background:rgba(60,9,108,.45);
-  box-shadow:0 0 0 3px rgba(157,78,221,.1),0 0 16px rgba(157,78,221,.1)
-}
-.chat-inp::placeholder{color:rgba(157,78,221,.4)}
-.chat-send{
-  background:linear-gradient(135deg,var(--c3),var(--c5));
-  border:none;color:#fff;
-  width:42px;height:42px;border-radius:50%;
-  font-size:1.05rem;
-  display:flex;align-items:center;justify-content:center;
-  transition:all var(--tr);flex-shrink:0;
-  box-shadow:0 4px 14px rgba(90,24,154,.45),0 0 0 1px rgba(199,125,255,.15)
-}
-.chat-send:hover{box-shadow:var(--glow2);transform:scale(1.1) rotate(-15deg)}
-
 /* RESPONSIVE */
 @media(max-width:900px){
   .about-grid{grid-template-columns:1fr;gap:3rem}
@@ -551,36 +322,6 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
   .sp-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   .hero-name{font-size:clamp(4rem,20vw,7rem)}
-}
-
-/* ===== FLOATING CHAT BUBBLE — Glassmorphism ===== */
-.chat-bubble{
-  position:fixed;bottom:24px;right:24px;z-index:2000;
-  width:62px;height:62px;border-radius:50%;
-  background:linear-gradient(135deg,var(--c3),var(--c5),var(--c6));
-  border:1px solid rgba(199,125,255,.3);
-  color:#fff;font-size:1.6rem;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-  box-shadow:0 8px 28px rgba(90,24,154,.6),0 0 0 0 rgba(157,78,221,.45),inset 0 1px 0 rgba(255,255,255,.2);
-  transition:all .3s cubic-bezier(.34,1.56,.64,1);
-  animation:cbPulse 3s ease-in-out infinite;
-  backdrop-filter:blur(10px)
-}
-.chat-bubble:hover{transform:scale(1.12) translateY(-3px);box-shadow:var(--glow2),0 12px 36px rgba(90,24,154,.5)}
-@keyframes cbPulse{
-  0%,100%{box-shadow:0 8px 28px rgba(90,24,154,.6),0 0 0 0 rgba(157,78,221,.45),inset 0 1px 0 rgba(255,255,255,.2)}
-  60%{box-shadow:0 8px 28px rgba(90,24,154,.6),0 0 0 16px rgba(157,78,221,0),inset 0 1px 0 rgba(255,255,255,.2)}
-}
-.chat-bubble-badge{
-  position:absolute;top:-3px;right:-3px;
-  background:linear-gradient(135deg,#f43f5e,#e11d48);
-  border:2px solid var(--c0);border-radius:50%;
-  width:21px;height:21px;font-size:.62rem;color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:700;
-  box-shadow:0 0 8px rgba(244,63,94,.5);
-  animation:fadeDown .5s ease both
 }
 
 /* ===== SCROLL TO TOP ===== */
@@ -749,10 +490,6 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 .adm-link-input button{background:linear-gradient(135deg,var(--c3),var(--c5));border:none;color:#fff;padding:.5rem 1.2rem;border-radius:100px;font-size:.82rem;cursor:pointer;font-family:var(--fb);font-weight:600;transition:all var(--tr)}
 .adm-link-input button:hover{transform:translateY(-2px);box-shadow:var(--glow)}
 /* Chatbot Editor */
-.adm-chat-list{display:flex;flex-direction:column;gap:1rem}
-.adm-chat-item{background:var(--glass);border:1px solid var(--bdr);border-radius:14px;padding:1.2rem;backdrop-filter:blur(10px)}
-.adm-chat-key{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c5);margin-bottom:.6rem;font-weight:600;display:flex;align-items:center;gap:.4rem}
-.adm-chat-key span{background:rgba(90,24,154,.3);padding:.15rem .6rem;border-radius:6px}
 /* Toast */
 #admToast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--c3),var(--c5));color:#fff;padding:.72rem 1.8rem;border-radius:100px;font-size:.86rem;font-weight:600;z-index:99999;transition:transform .4s cubic-bezier(.4,0,.2,1);pointer-events:none;white-space:nowrap}
 #admToast.show{transform:translateX(-50%) translateY(0)}
@@ -1495,78 +1232,6 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
   <div class="sp-grid" id="spGrid"></div>
 </div>
 
-<!-- CHAT OVERLAY -->
-<div id="chatBox">
-
-  <!-- Loading Screen -->
-  <div class="chat-loading" id="chatLoad">
-    <div class="cl-logo-wrap">
-      <div class="cl-logo-ring">🤖</div>
-    </div>
-    <div class="cl-title">
-      OPAIDA BOT
-      <span data-ar="مساعدك الذكي" data-en="Your AI Assistant">مساعدك الذكي</span>
-    </div>
-    <div class="cl-steps">
-      <div class="cl-step" id="cs1">
-        <div class="cl-step-icon">🔌</div>
-        <span data-ar="جاري الاتصال..." data-en="Connecting...">جاري الاتصال...</span>
-      </div>
-      <div class="cl-step" id="cs2">
-        <div class="cl-step-icon">🧠</div>
-        <span data-ar="تحميل البيانات..." data-en="Loading data...">تحميل البيانات...</span>
-      </div>
-      <div class="cl-step" id="cs3">
-        <div class="cl-step-icon">✨</div>
-        <span data-ar="جاهز للمحادثة!" data-en="Ready to chat!">جاهز للمحادثة!</span>
-      </div>
-    </div>
-    <div class="pb-wrap"><div class="pb-fill" id="pbFill"></div></div>
-  </div>
-
-  <!-- Header -->
-  <div class="chat-hdr">
-    <div class="chat-bi">
-      <div class="chat-bav">🤖</div>
-      <div class="chat-binfo">
-        <div class="chat-bname">Opaida Bot ✦</div>
-        <div class="chat-bst" data-ar="متصل الآن" data-en="Online now">متصل الآن</div>
-      </div>
-    </div>
-    <div class="chat-hdr-acts">
-      <button class="chat-xbtn" id="chatCloseBtn" title="إغلاق">✕</button>
-    </div>
-  </div>
-
-  <!-- Messages -->
-  <div class="chat-msgs" id="chatMsgs">
-    <div class="chat-date-sep"><span>اليوم</span></div>
-  </div>
-
-  <!-- Quick Buttons -->
-  <div class="chat-qbtns">
-    <button class="qbtn" onclick="qSend('خدمات')">🎨 <span data-ar="الخدمات" data-en="Services">الخدمات</span></button>
-    <button class="qbtn" onclick="qSend('أسعار')">💰 <span data-ar="الأسعار" data-en="Pricing">الأسعار</span></button>
-    <button class="qbtn" onclick="qSend('تسليم')">⏰ <span data-ar="التسليم" data-en="Delivery">التسليم</span></button>
-    <button class="qbtn" onclick="qSend('تواصل')">📞 <span data-ar="تواصل" data-en="Contact">تواصل</span></button>
-  </div>
-
-  <!-- Input -->
-  <div class="chat-inp-area">
-    <input type="text" class="chat-inp" id="chatInp"
-      placeholder="اكتب رسالتك..."
-      onkeydown="if(event.key==='Enter')sendMsg()">
-    <button class="chat-send" onclick="sendMsg()" title="إرسال">➤</button>
-  </div>
-
-</div>
-
-<!-- FLOATING CHAT BUBBLE -->
-<button class="chat-bubble" id="chatBubble" aria-label="فتح الشات">
-  💬
-  <span class="chat-bubble-badge" id="chatBadge">1</span>
-</button>
-
 <!-- SCROLL TO TOP -->
 <button class="scroll-top" id="scrollTopBtn" aria-label="عودة للأعلى"><svg class="st-ring" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><circle cx="25" cy="25" r="23" pathLength="100"></circle></svg><span class="st-arrow" aria-hidden="true">↑</span></button>
 
@@ -1609,7 +1274,6 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
     <div class="adm-tabs">
       <button class="adm-tab active" data-sec="sec-testi" onclick="admTab(this)">💬 آراء العملاء</button>
       <button class="adm-tab" data-sec="sec-port" onclick="admTab(this)">🖼️ أعمالي</button>
-      <button class="adm-tab" data-sec="sec-chat" onclick="admTab(this)">🤖 الشات بوت</button>
     </div>
     <div class="adm-body">
       <!-- Testimonials -->
@@ -1687,13 +1351,6 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
           <p style="font-size:.8rem;color:var(--c5);margin-bottom:.5rem">انسخ الكود ده وحطه بدل <code style="color:var(--c6)">const PORTFOLIO=[];</code> في ملف HTML:</p>
           <textarea id="admExportTxt" class="adm-textarea" style="font-family:var(--fb);font-size:.75rem;min-height:140px" readonly></textarea>
         </div>
-      </div>
-      <!-- Chatbot -->
-      <div class="adm-sec" id="sec-chat">
-        <p class="adm-sec-title">🤖 نصوص الشات بوت</p>
-        <div class="adm-note">تعديل الرسائل دي بتأثر على إجابات البوت فوراً في متصفحك. اضغط "<strong>حفظ</strong>" عشان التعديلات تظهر في الشات.</div>
-        <div class="adm-chat-list" id="admChatList"></div>
-        <button class="adm-save-btn" style="margin-top:1.2rem" onclick="admSaveChat()">💾 حفظ نصوص البوت</button>
       </div>
     </div>
   </div>
@@ -1856,7 +1513,6 @@ document.getElementById('langBtn').addEventListener('click',function(){
   document.documentElement.dir=ar?'rtl':'ltr';
   this.textContent=ar?'EN':'ع';
   document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);
-  document.getElementById('chatInp').placeholder=ar?'اكتب رسالتك...':'Type your message...';
   window._setLang(curLang);
   buildPort(); // rebuild so the category badge follows the language
 });
@@ -2054,120 +1710,6 @@ document.querySelectorAll('button,a.sp-card,.pitem').forEach(el=>{
   el.addEventListener('click',playClick);
 });
 
-// ===== CHAT BUBBLE & WIDGET =====
-var chatReady=false;
-function toggleChat(){
-  const box=document.getElementById('chatBox');
-  const open=box.classList.contains('open');
-  if(open){closeChat()}else{openChat()}
-}
-function openChat(){
-  const box=document.getElementById('chatBox');
-  box.classList.add('open');
-  document.getElementById('chatBadge').style.display='none';
-  if(!chatReady)initChat();
-}
-function closeChat(){document.getElementById('chatBox').classList.remove('open')}
-function initChat(){
-  const steps=['cs1','cs2','cs3'],fill=document.getElementById('pbFill');
-  let i=0;
-  const iv=setInterval(()=>{
-    if(i<steps.length){document.getElementById(steps[i]).classList.add('done');fill.style.width=`${(i+1)/steps.length*100}%`;i++}
-    else{clearInterval(iv);setTimeout(()=>{document.getElementById('chatLoad').classList.add('hide');chatReady=true;addMsg('bot',getChatWelcome());playSuccess()},400)}
-  },850);
-}
-let fbChatReplies={};
-fbDb.ref('site/chatReplies').once('value').then(snap=>{fbChatReplies=snap.val()||{}}).catch(()=>{});
-function getChatWelcome(){
-  return fbChatReplies.welcome||'أهلاً بيك! 👋 أنا بوت عبيدة، هساعدك تعرف أكتر عن خدماتي وأسعاري. اختار من القائمة أو اكتب سؤالك مباشرة 👇';
-}
-function addMsg(from,html){
-  const m=document.getElementById('chatMsgs'),d=document.createElement('div');
-  d.className=`msg ${from}`;
-  const now=new Date();
-  const timeStr=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
-  d.innerHTML=`${from==='bot'?'<div class="msg-av">🤖</div>':''}<div><div class="msg-bub">${html}</div><span class="msg-time">${timeStr}</span></div>${from==='user'?'<div class="msg-av">👤</div>':''}`;
-  m.appendChild(d);m.scrollTop=m.scrollHeight;
-}
-function showTyping(){
-  hideTyping();
-  const m=document.getElementById('chatMsgs'),d=document.createElement('div');
-  d.className='msg bot';d.id='typingIndicator';
-  d.innerHTML=`<div class="msg-av">🤖</div><div><div class="msg-bub"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>`;
-  m.appendChild(d);m.scrollTop=m.scrollHeight;
-}
-function hideTyping(){const t=document.getElementById('typingIndicator');if(t)t.remove()}
-
-// Dynamic replies, loaded from Firebase (site/chatReplies) with hardcoded fallback text
-function getReplies(){
-  const saved=fbChatReplies||{};
-  return {
-    خدمات:saved.خدمات||'خدماتي بتشمل 3 مجالات رئيسية:<br>🎨 <b>الجرافيك ديزاين</b> — لوجوهات، هوية بصرية، سوشيال ميديا<br>💻 <b>تصميم الويب</b> — مواقع احترافية لأي مجال<br>🎬 <b>مونتاج الفيديو</b> — إعلانات، ريلز، فيديوهات تعليمية',
-    أسعار:saved.أسعار||'💰 الأسعار بتتحدد على حسب المشروع:<br>• لوجو: من 200 جنيه<br>• تصاميم تعليمية: من 200 جنيه<br>• هوية بصرية كاملة: من 900 جنيه<br>• موقع ويب: من 2000 جنيه<br>• مونتاج: حسب المدة والتعقيد<br><br>للتسعير الدقيق كلمني على واتساب! 👇<br><a href="https://wa.me/201223093974" target="_blank" style="color:var(--c6)">wa.me/201223093974</a>',
-    تسليم:saved.تسليم||'⏰ مواعيد التسليم:<br>• لوجو: 2-3 أيام<br>• موقع ويب: 5-14 يوم<br>• هوية بصرية: 5-7 أيام<br>• مونتاج: 1-3 أيام<br><br>بلتزم بالمواعيد دايماً ✅',
-    تواصل:saved.تواصل||'📞 تواصل معايا مباشرة:<br><a href="https://wa.me/201223093974" target="_blank" style="color:var(--c6)">واتساب: 01223093974 👋</a><br><br>أنا هرد عليك في أقرب وقت!',
-  };
-}
-// ===== AI CHAT (via Cloudflare Worker proxy — never call OpenRouter directly from the browser) =====
-const CHAT_WORKER_URL='https://REPLACE-WITH-YOUR-WORKER-URL.workers.dev'; // set this after deploying the worker (see deployment notes)
-const CHAT_SYSTEM_PROMPT=`إنت بوت مساعد على موقع عبيدة مزيد (Opaida Mazed)، مصمم جرافيك وصانع محتوى ومطور مواقع.
-رد باللهجة المصرية، بشكل ودود ومختصر (2-4 جمل عادةً).
-خدماته: تصميم جرافيك ولوجوهات وهوية بصرية، تصميم مواقع ويب، مونتاج فيديو.
-الأسعار التقريبية: لوجو من 200 جنيه، تصاميم تعليمية من 200 جنيه، هوية بصرية كاملة من 900 جنيه، موقع ويب من 2000 جنيه، المونتاج حسب المدة والتعقيد.
-مواعيد التسليم: لوجو 2-3 أيام، موقع ويب 5-14 يوم، هوية بصرية 5-7 أيام، مونتاج 1-3 أيام.
-للتواصل المباشر أو تفاصيل أكتر، حوّل العميل على واتساب: https://wa.me/201223093974
-لو حد سأل حاجة برة نطاق الخدمات دي، رد بلطف وارجعه لموضوع الخدمات أو التواصل على واتساب.`;
-let chatHistory=[];
-
-async function askAI(userText){
-  showTyping();
-  try{
-    const res=await fetch(CHAT_WORKER_URL,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        messages:[
-          {role:'system',content:CHAT_SYSTEM_PROMPT},
-          ...chatHistory.slice(-8),
-          {role:'user',content:userText}
-        ]
-      })
-    });
-    if(!res.ok)throw new Error('bad response '+res.status);
-    const data=await res.json();
-    const reply=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
-    if(!reply)throw new Error('empty reply');
-    hideTyping();
-    chatHistory.push({role:'user',content:userText},{role:'assistant',content:reply});
-    addMsg('bot',reply.replace(/\n/g,'<br>'));
-    playSuccess();
-  }catch(e){
-    hideTyping();
-    fallbackReply(userText);
-  }
-}
-function fallbackReply(t){
-  const REPLIES=getReplies();
-  const l=t.toLowerCase();
-  let r='شكراً على رسالتك! 😊 تواصل معايا مباشرة:<br><a href="https://wa.me/201223093974" target="_blank" style="color:var(--c6)">wa.me/201223093974</a>';
-  if(/خدم|عمل|شغل/.test(l))r=REPLIES.خدمات;
-  else if(/سعر|كام|تكلف|فلوس/.test(l))r=REPLIES.أسعار;
-  else if(/تسليم|وقت|متى|مدة/.test(l))r=REPLIES.تسليم;
-  else if(/تواصل|واتساب|تليفون|رقم/.test(l))r=REPLIES.تواصل;
-  addMsg('bot',r);playSuccess();
-}
-function qSend(k){
-  const labels={خدمات:'🎨 الخدمات',أسعار:'💰 الأسعار',تسليم:'⏰ التسليم',تواصل:'📞 تواصل'};
-  addMsg('user',labels[k]||k);playClick();
-  const REPLIES=getReplies();
-  setTimeout(()=>{addMsg('bot',REPLIES[k]||'اكتب سؤالك وأنا هرد! 😊');playSuccess()},650);
-}
-function sendMsg(){
-  const inp=document.getElementById('chatInp'),t=inp.value.trim();
-  if(!t)return;addMsg('user',t);inp.value='';playClick();
-  askAI(t);
-}
-
 // ===== SCROLL TO TOP =====
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});playClick()}
 window.addEventListener('scroll',()=>{
@@ -2177,17 +1719,13 @@ window.addEventListener('scroll',()=>{
 
 // ===== SAFE EVENT LISTENERS (after all functions are defined) =====
 document.addEventListener('DOMContentLoaded',()=>{
-  const chatBubble=document.getElementById('chatBubble');
-  const chatCloseBtn=document.getElementById('chatCloseBtn');
   const scrollTopBtn=document.getElementById('scrollTopBtn');
-  if(chatBubble)chatBubble.addEventListener('click',toggleChat);
-  if(chatCloseBtn)chatCloseBtn.addEventListener('click',closeChat);
   if(scrollTopBtn)scrollTopBtn.addEventListener('click',scrollToTop);
 });
 
 // ===== ADMIN DASHBOARD =====
 let admUnlocked=false;
-let admTestiData=[],admPortData=[],admChatData={};
+let admTestiData=[],admPortData=[];
 
 
 // Reveals the panel with the LOGIN screen only — actual access still requires the real password via Firebase Auth
@@ -2276,7 +1814,7 @@ function admTab(el){
   el.classList.add('active');
   document.getElementById(el.dataset.sec).classList.add('active');
 }
-function admLoadAll(){admLoadTesti();admLoadPort();admLoadChat();admOverview()}
+function admLoadAll(){admLoadTesti();admLoadPort();admOverview()}
 function admOverview(){
   const p=document.getElementById('ovPort'),t=document.getElementById('ovTesti'),c=document.getElementById('ovConn');
   if(p)p.textContent=(typeof PORTFOLIO!=='undefined'?PORTFOLIO.length:'—');
@@ -2445,37 +1983,6 @@ function admExportPort(){
   box.style.display='block';
   txt.select();
   try{document.execCommand('copy');showToast('تم نسخ الكود! 📋')}catch(e){}
-}
-
-// ===== Chat Admin =====
-const CHAT_KEYS=['welcome','خدمات','أسعار','تسليم','تواصل'];
-const CHAT_LABELS={welcome:'رسالة الترحيب',خدمات:'🎨 الخدمات',أسعار:'💰 الأسعار',تسليم:'⏰ التسليم',تواصل:'📞 تواصل'};
-function admRenderChat(){
-  const defaults=getReplies();
-  defaults.welcome=fbChatReplies.welcome||'أهلاً بيك! 👋 أنا بوت عبيدة، هساعدك تعرف أكتر عن خدماتي وأسعاري. اختار من القائمة أو اكتب سؤالك مباشرة 👇';
-  const list=document.getElementById('admChatList');list.innerHTML='';
-  CHAT_KEYS.forEach(k=>{
-    const val=admChatData[k]!==undefined?admChatData[k]:defaults[k]||'';
-    const d=document.createElement('div');d.className='adm-chat-item';
-    d.innerHTML=`<div class="adm-chat-key">📝 <span>${CHAT_LABELS[k]}</span></div>
-      <textarea class="adm-textarea" style="min-height:90px" oninput="admChatData['${k}']=this.value" placeholder="نص الرد...">${val}</textarea>`;
-    list.appendChild(d);
-  });
-}
-function admLoadChat(){
-  admChatData={...fbChatReplies}; // show current data immediately
-  admRenderChat();
-  fbDb.ref('site/chatReplies').once('value').then(snap=>{
-    admChatData={...(snap.val()||{})};
-    admRenderChat();
-  }).catch(()=>{});
-}
-function admSaveChat(){
-  if(!fbAuth.currentUser){showToast('لازم تسجل دخول تاني ❌');return}
-  fbDb.ref('site/chatReplies').set(admChatData).then(()=>{
-    fbChatReplies={...admChatData};
-    showToast('تم حفظ نصوص البوت لكل الزوار ✅');
-  }).catch(err=>{showToast('فشل الحفظ ❌ '+err.message)});
 }
 
 // ===== Toast =====
