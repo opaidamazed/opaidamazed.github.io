@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opaida Bot — ملفات البوت الجاهزة</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bot.css">
+<style>
+  :root{--bg:#10002B;--card:rgba(36,0,70,.55);--line:rgba(157,78,221,.22);--txt:#E0AAFF;--dim:#C77DFF;--acc:#9D4EDD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.9;direction:rtl}
+  .wrap{max-width:760px;margin:0 auto;padding:4rem 1.5rem 8rem}
+  h1{font-family:'Changa',sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 .6rem;color:#fff}
+  .sub{color:var(--dim);margin:0 0 2.6rem;font-size:.98rem}
+  h2{font-family:'Changa',sans-serif;font-size:1.15rem;margin:2.4rem 0 .8rem;color:#fff}
+  p,li{font-size:.95rem;color:rgba(224,170,255,.82)}
+  ol,ul{padding-inline-start:1.3rem}
+  code{background:rgba(157,78,221,.16);border:1px solid var(--line);border-radius:6px;padding:.1rem .45rem;font-size:.85em;direction:ltr;display:inline-block}
+  pre{background:rgba(36,0,70,.7);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow:auto;direction:ltr;text-align:left}
+  pre code{background:none;border:0;padding:0;display:block;font-size:.82rem;line-height:1.7;color:#e9d5ff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.4rem;margin:1.4rem 0}
+  .note{border-inline-start:3px solid var(--acc);padding-inline-start:1rem;color:var(--dim);font-size:.9rem}
+  a{color:#C77DFF}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Opaida Bot</h1>
+  <p class="sub">نسخة مستقلة من شات البوت اللي كان على البورتفوليو. الملفات دي لوحدها تكفي تشغّله على أي موقع تاني.</p>
+
+  <div class="card">
+    <strong>الملفات:</strong>
+    <ul>
+      <li><code>index.html</code> — الصفحة اللي انت شايفها (فيها الماركب بتاع البوت)</li>
+      <li><code>bot.css</code> — ستايل البوت كامل</li>
+      <li><code>bot.js</code> — المنطق: الفتح والقفل، الرسايل، الردود، والاتصال بالـ worker</li>
+      <li><code>worker-example.js</code> — كود الـ Cloudflare Worker اللي بيخفي المفتاح</li>
+      <li><code>README.md</code> — خطوات التركيب</li>
+    </ul>
+  </div>
+
+  <h2>تركيبه على موقع تاني</h2>
+  <ol>
+    <li>انسخ الماركب اللي في آخر الصفحة دي (من <code>&lt;div id="chatBox"&gt;</code> لآخر <code>&lt;button id="chatBubble"&gt;</code>).</li>
+    <li>حط <code>&lt;link rel="stylesheet" href="bot.css"&gt;</code> و <code>&lt;script src="bot.js"&gt;&lt;/script&gt;</code> قبل <code>&lt;/body&gt;</code>.</li>
+    <li>افتح <code>bot.js</code> وحط رابط الـ worker بتاعك في <code>workerUrl</code>.</li>
+  </ol>
+  <p class="note">من غير worker، البوت بيرد بالردود الجاهزة اللي في <code>CONFIG.replies</code> — يعني بيشتغل بردو، بس من غير ذكاء اصطناعي.</p>
+
+  <h2>الصفحة دي</h2>
+  <p>البوت شغّال فعلاً على الصفحة دي — دوس على الزرار اللي تحت على الشمال.</p>
+</div>
+
+<!-- ===== البوت: انسخ من هنا ===== -->
+<div id="chatBox">
+
+  <!-- Loading Screen -->
+  <div class="chat-loading" id="chatLoad">
+    <div class="cl-logo-wrap">
+      <div class="cl-logo-ring">🤖</div>
+    </div>
+    <div class="cl-title">
+      OPAIDA BOT
+      <span>مساعدك الذكي</span>
+    </div>
+    <div class="cl-steps">
+      <div class="cl-step" id="cs1">
+        <div class="cl-step-icon">🔌</div>
+        <span>جاري الاتصال...</span>
+      </div>
+      <div class="cl-step" id="cs2">
+        <div class="cl-step-icon">🧠</div>
+        <span>تحميل البيانات...</span>
+      </div>
+      <div class="cl-step" id="cs3">
+        <div class="cl-step-icon">✨</div>
+        <span>جاهز للمحادثة!</span>
+      </div>
+    </div>
+    <div class="pb-wrap"><div class="pb-fill" id="pbFill"></div></div>
+  </div>
+
+  <!-- Header -->
+  <div class="chat-hdr">
+    <div class="chat-bi">
+      <div class="chat-bav">🤖</div>
+      <div class="chat-binfo">
+        <div class="chat-bname">Opaida Bot ✦</div>
+        <div class="chat-bst">متصل الآن</div>
+      </div>
+    </div>
+    <div class="chat-hdr-acts">
+      <button class="chat-xbtn" id="chatCloseBtn" title="إغلاق">✕</button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="chat-date-sep"><span>اليوم</span></div>
+  </div>
+
+  <!-- Quick Buttons -->
+  <div class="chat-qbtns">
+    <button class="qbtn" onclick="qSend('خدمات')">🎨 <span>الخدمات</span></button>
+    <button class="qbtn" onclick="qSend('أسعار')">💰 <span>الأسعار</span></button>
+    <button class="qbtn" onclick="qSend('تسليم')">⏰ <span>التسليم</span></button>
+    <button class="qbtn" onclick="qSend('تواصل')">📞 <span>تواصل</span></button>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-inp-area">
+    <input type="text" class="chat-inp" id="chatInp"
+      placeholder="اكتب رسالتك..."
+      onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()" title="إرسال">➤</button>
+  </div>
+
+</div>
+
+<!-- FLOATING CHAT BUBBLE -->
+<button class="chat-bubble" id="chatBubble" aria-label="فتح الشات">
+  💬
+  <span class="chat-bubble-badge" id="chatBadge">1</span>
+</button>
+<!-- ===== لحد هنا ===== -->
+
+<script src="bot.js"></script>
+</body>
+</html>
