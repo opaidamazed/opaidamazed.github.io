@@ -521,14 +521,14 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 .st-logo{position:relative;display:block;width:min(400px,78vw);margin:0 auto;z-index:0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .st-mark{display:block;width:100%;height:auto;opacity:calc(.16 + .84 * var(--st));transform:scale(calc(.94 + .06 * var(--st)))}
 .st-logo::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(157,78,221,.42),rgba(157,78,221,0) 62%);opacity:0;transform:scale(.96);transition:opacity 1.1s ease .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.st-mark{-webkit-mask-image:linear-gradient(to right,#000 46%,rgba(0,0,0,0) 60%);mask-image:linear-gradient(to right,#000 46%,rgba(0,0,0,0) 60%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
+.st-mark{-webkit-mask-image:linear-gradient(to left,#000 46%,rgba(0,0,0,0) 60%);mask-image:linear-gradient(to left,#000 46%,rgba(0,0,0,0) 60%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0% 0;mask-position:0% 0}
 .statement.in .st-logo{animation:stSettle 1.15s cubic-bezier(.2,.8,.2,1) both}
 .statement.in .st-logo::before{opacity:1;transform:scale(1)}
 .statement.in .st-mark{animation:stWrite 1.3s cubic-bezier(.35,.3,.25,1) .06s both}
 .statement.in .st-mark.drawn{-webkit-mask-image:none;mask-image:none}
 .statement.in .st-logo.settled{animation:none}
 @keyframes stSettle{0%{filter:blur(9px);opacity:.4;transform:scale(.985)}100%{filter:blur(0);opacity:1;transform:scale(1)}}
-@keyframes stWrite{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0% 0;mask-position:0% 0}}
+@keyframes stWrite{from{-webkit-mask-position:0% 0;mask-position:0% 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
 @media(hover:hover) and (pointer:fine){.st-logo:hover{transform:translateY(-6px)}.st-logo:hover::before{opacity:1;transform:scale(1.07)}}
 .st-line{position:relative;margin-top:1rem;font-family:var(--fh);font-weight:700;font-size:clamp(1.4rem,4.4vw,3rem);line-height:1.4;color:#fff;text-shadow:0 0 34px rgba(157,78,221,.45);opacity:calc(.32 + .68 * var(--st));transform:translate3d(0,calc((1 - var(--st)) * 24px),0)}
 .st-meta{display:flex;align-items:center;justify-content:center;gap:.85rem;margin-top:1.7rem;font-family:var(--fb);font-size:.8rem;letter-spacing:.12em;color:rgba(199,125,255,.8);opacity:calc(.38 + .62 * var(--st))}
