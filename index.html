@@ -518,7 +518,18 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 .statement{position:relative;height:190vh;--st:1;background:radial-gradient(ellipse at 50% 46%,rgba(60,9,108,.6),rgba(16,0,43,0) 68%)}
 .st-wrap{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .st-inner{position:relative;text-align:center;padding:0 1.25rem;transform:translate3d(0,calc((1 - var(--st)) * 16px),0)}
-.st-mark{display:block;margin:0 auto;width:min(400px,78vw);height:auto;opacity:calc(.16 + .84 * var(--st));transform:scale(calc(.94 + .06 * var(--st)))}
+.st-logo{position:relative;display:block;width:min(400px,78vw);margin:0 auto;z-index:0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.st-mark{display:block;width:100%;height:auto;opacity:calc(.16 + .84 * var(--st));transform:scale(calc(.94 + .06 * var(--st)))}
+.st-logo::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(157,78,221,.42),rgba(157,78,221,0) 62%);opacity:0;transform:scale(.96);transition:opacity 1.1s ease .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.st-mark{-webkit-mask-image:linear-gradient(to right,#000 46%,rgba(0,0,0,0) 60%);mask-image:linear-gradient(to right,#000 46%,rgba(0,0,0,0) 60%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
+.statement.in .st-logo{animation:stSettle 1.15s cubic-bezier(.2,.8,.2,1) both}
+.statement.in .st-logo::before{opacity:1;transform:scale(1)}
+.statement.in .st-mark{animation:stWrite 1.3s cubic-bezier(.35,.3,.25,1) .06s both}
+.statement.in .st-mark.drawn{-webkit-mask-image:none;mask-image:none}
+.statement.in .st-logo.settled{animation:none}
+@keyframes stSettle{0%{filter:blur(9px);opacity:.4;transform:scale(.985)}100%{filter:blur(0);opacity:1;transform:scale(1)}}
+@keyframes stWrite{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0% 0;mask-position:0% 0}}
+@media(hover:hover) and (pointer:fine){.st-logo:hover{transform:translateY(-6px)}.st-logo:hover::before{opacity:1;transform:scale(1.07)}}
 .st-line{position:relative;margin-top:1rem;font-family:var(--fh);font-weight:700;font-size:clamp(1.4rem,4.4vw,3rem);line-height:1.4;color:#fff;text-shadow:0 0 34px rgba(157,78,221,.45);opacity:calc(.32 + .68 * var(--st));transform:translate3d(0,calc((1 - var(--st)) * 24px),0)}
 .st-meta{display:flex;align-items:center;justify-content:center;gap:.85rem;margin-top:1.7rem;font-family:var(--fb);font-size:.8rem;letter-spacing:.12em;color:rgba(199,125,255,.8);opacity:calc(.38 + .62 * var(--st))}
 .st-rule{display:block;width:clamp(54px,15vw,110px);height:1px;background:linear-gradient(90deg,rgba(199,125,255,0),var(--c6));transform:scaleX(var(--st));transform-origin:right center}
@@ -527,8 +538,8 @@ footer{padding:4rem 2rem 2rem;border-top:1px solid var(--bdr);position:relative;
 .sec-title::after{content:"";position:absolute;inset-inline:0;bottom:-.5rem;height:2px;background:linear-gradient(90deg,rgba(199,125,255,0),var(--c6),rgba(199,125,255,0));transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s}
 .sec-title.vis::after{transform:scaleX(1)}
 .sec-head .sec-sub.reveal{transition-delay:.1s}
-@media(max-width:768px){.statement{height:130vh}.st-mark{width:min(330px,74vw)}}
-@media(prefers-reduced-motion:reduce){.statement{height:auto;--st:1!important}.st-wrap{position:static;height:auto;padding:7rem 0}.st-inner,.st-mark,.st-line{transform:none}.sec-title::after{transition:none;transform:scaleX(1)}}
+@media(max-width:768px){.statement{height:130vh}.st-logo{width:min(330px,74vw)}}
+@media(prefers-reduced-motion:reduce){.statement{height:auto;--st:1!important}.st-wrap{position:static;height:auto;padding:7rem 0}.st-inner,.st-mark,.st-line,.st-logo{transform:none}.st-logo{animation:none!important;transition:none}.st-mark{animation:none!important;-webkit-mask-image:none!important;mask-image:none!important}.st-logo::before{opacity:1;transform:none;transition:none}.st-logo:hover{transform:none}.sec-title::after{transition:none;transform:scaleX(1)}}
 
 /* HERO GLOW */
 .hero-glow{position:absolute;left:50%;top:46%;width:min(940px,125vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(157,78,221,.20) 0%,rgba(123,47,190,.09) 40%,transparent 70%);animation:heroBreath 10s ease-in-out infinite}
@@ -850,7 +861,9 @@ html[dir=ltr] .faq-q,html[dir=ltr] .faq-a p{direction:ltr;text-align:left}
 <section id="statement" class="statement" aria-labelledby="stLine">
   <div class="st-wrap">
     <div class="st-inner">
-      <img class="st-mark" src="assets/opaida-logo-white.png" width="400" height="313" alt="شعار عبيدة محي بخط اليد" loading="lazy" decoding="async">
+      <div class="st-logo">
+        <img class="st-mark" src="assets/opaida-logo-white.png" width="400" height="313" alt="شعار عبيدة محي بخط اليد" loading="lazy" decoding="async">
+      </div>
       <h2 class="st-line" id="stLine"><span dir="auto" data-ar="مصمم واحد. رؤية متكاملة." data-en="One designer. One complete vision.">مصمم واحد. رؤية متكاملة.</span></h2>
       <div class="st-meta"><span class="st-rule" aria-hidden="true"></span><span dir="auto" data-ar="من الفكرة للتسليم" data-en="From idea to delivery">من الفكرة للتسليم</span></div>
     </div>
@@ -1567,6 +1580,26 @@ document.getElementById('langBtn').addEventListener('click',function(){
     });
   },{rootMargin:'20% 0px 20% 0px'});
   io.observe(sec);calc();
+})();
+
+// ===== STATEMENT LOGO REVEAL (once per page load) =====
+(function(){
+  const sec=document.getElementById('statement');if(!sec)return;
+  const logo=sec.querySelector('.st-logo');if(!logo)return;
+  const mark=sec.querySelector('.st-mark');
+  function settle(){logo.classList.add('settled');if(mark)mark.classList.add('drawn')}
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){sec.classList.add('in');settle();return}
+  logo.addEventListener('animationend',function(e){if(e.animationName==='stSettle')settle()});
+  if(mark)mark.addEventListener('animationend',function(e){if(e.animationName==='stWrite')mark.classList.add('drawn')});
+  const io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        sec.classList.add('in');io.disconnect();
+        setTimeout(settle,3000);
+      }
+    });
+  },{threshold:.25});
+  io.observe(logo);
 })();
 
 // ===== SITES =====
